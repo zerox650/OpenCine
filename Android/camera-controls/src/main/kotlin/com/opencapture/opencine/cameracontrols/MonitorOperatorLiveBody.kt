@@ -505,14 +505,14 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
             val fit = if (inline && top != null) {
                 fun line(value: MonitorOperatorLiveReadout<K, S>) =
                     MonitorPortraitReadoutLine(displayValue(value), if (value.icon != null) 19f else 0f)
-                rememberMonitorPortraitSingleRowFit(layout.status.width, recording, status.showsRecording,
+                rememberMonitorPortraitSingleRowFit(layout.status.width, recording, status.showsRecording && !photo,
                     status.showsTimecode && !photo, line(top), below.map(::line), caption,
                     maximumSize = if (layout.tablet) 25f else 23f,
                     primaryIsDetail = top.section == MonitorDisplaySection.CODEC,
                     maximumPrimarySize = if (layout.tablet) 22f else 20f, maximumDetailSize = 13f)
             } else null
             CompositionLocalProvider(LocalMonitorPortraitPrimaryFit provides fit) {
-            MonitorStatusChrome(layout, recording, status.showsTimecode && !photo && !command, status.showsRecording && !command,
+            MonitorStatusChrome(layout, recording, status.showsTimecode && !photo && !command, status.showsRecording && !photo && !command,
                 !usesCompactTelemetry,
                 modifier = edit(sections.status),
                 minimumOccupiedTop = if (usesCompactTelemetry) compactTelemetryMinimumStatusTop else 0f,
