@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -184,13 +185,13 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewCameraSettingsP
                                 host.SettingsControls(selected, sheet, locked = !available || locked, viewport.value, onDismiss)
                                 // Compact status lines; they take space only while present.
                                 if (!available) {
-                                    Text(MultiviewCopy.CONTROLS_UNAVAILABLE, color = MonitorPalette.muted, style = MonitorTypography.text(11f))
+                                    Text(localizedCopy(MultiviewCopy.CONTROLS_UNAVAILABLE), color = MonitorPalette.muted, style = MonitorTypography.text(11f))
                                 } else if (locked) {
-                                    Text(MultiviewCopy.LOCKED_WHILE_RECORDING, color = MonitorPalette.muted, style = MonitorTypography.text(11f))
+                                    Text(localizedCopy(MultiviewCopy.LOCKED_WHILE_RECORDING), color = MonitorPalette.muted, style = MonitorTypography.text(11f))
                                 }
                                 state.note?.let {
                                     Text(
-                                        it, color = NoteAmber, style = MonitorTypography.text(11f), maxLines = 2,
+                                        localizedCopy(it), color = NoteAmber, style = MonitorTypography.text(11f), maxLines = 2,
                                         modifier = Modifier.testTag("multiview.settings.error"),
                                     )
                                 }

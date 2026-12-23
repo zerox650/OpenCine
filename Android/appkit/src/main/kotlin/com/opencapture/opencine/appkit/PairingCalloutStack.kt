@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import android.content.Intent
 import android.provider.Settings
@@ -188,10 +189,10 @@ private fun PairingCallout(
                 modifier = Modifier.weight(1f),
             )
             if (action != null) {
-                Text(action, color = MonitorPalette.accent, style = MonitorTypography.text(11f, FontWeight.SemiBold), maxLines = 1)
+                Text(localizedCopy(action), color = MonitorPalette.accent, style = MonitorTypography.text(11f, FontWeight.SemiBold), maxLines = 1)
             }
         }
-        Text(body, color = MonitorPalette.secondary, style = MonitorTypography.text(12.5f).copy(lineHeight = 15.5.sp))
+        Text(localizedCopy(body), color = MonitorPalette.secondary, style = MonitorTypography.text(12.5f).copy(lineHeight = 15.5.sp))
     }
 }
 

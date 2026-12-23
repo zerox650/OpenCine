@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -48,9 +49,9 @@ public class MonitorWatcherConnectionLabels(public val requestControl: String, p
 @Composable
 public fun MonitorRelayControlRequest(title: String, grantLabel: String, denyLabel: String,
     onGrant: () -> Unit, onDeny: () -> Unit): Unit {
-    AlertDialog(onDismissRequest = onDeny, title = { Text(title) },
-        confirmButton = { TextButton(onClick = onGrant) { Text(grantLabel) } },
-        dismissButton = { TextButton(onClick = onDeny) { Text(denyLabel) } })
+    AlertDialog(onDismissRequest = onDeny, title = { Text(localizedCopy(title)) },
+        confirmButton = { TextButton(onClick = onGrant) { Text(localizedCopy(grantLabel)) } },
+        dismissButton = { TextButton(onClick = onDeny) { Text(localizedCopy(denyLabel)) } })
 }
 
 /**
@@ -72,7 +73,7 @@ public fun MonitorOperatorWatcherOverlay(value: MonitorWatcherConnectionOverlayV
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = value.controlBottomInset.toFloat().dp))
             }
             MonitorWatcherConnectionPhase.JOINING -> Box(Modifier.fillMaxSize()) {
-                Text(labels.joining, color = Color.White.copy(alpha = .85f), fontSize = 14.sp,
+                Text(localizedCopy(labels.joining), color = Color.White.copy(alpha = .85f), fontSize = 14.sp,
                     modifier = Modifier.align(Alignment.Center))
             }
             MonitorWatcherConnectionPhase.FAILED -> Column(Modifier.align(Alignment.Center),
@@ -91,7 +92,7 @@ public fun MonitorOperatorWatcherOverlay(value: MonitorWatcherConnectionOverlayV
             // by the shared rule, on Connect or the keyboard's Go.
             var draft by remember { mutableStateOf("") }
             val submit = { MonitorWatcherPasscodeRule.answer(draft)?.let(onSubmitPasscode); Unit }
-            AlertDialog(onDismissRequest = onLeave, title = { Text(labels.passcodeTitle) }, text = {
+            AlertDialog(onDismissRequest = onLeave, title = { Text(localizedCopy(labels.passcodeTitle)) }, text = {
                 Column {
                     Text(if (value.passcodeWasWrong) labels.passcodeWrong else labels.passcodeBody)
                     Spacer(Modifier.height(8.dp))
@@ -99,12 +100,12 @@ public fun MonitorOperatorWatcherOverlay(value: MonitorWatcherConnectionOverlayV
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go),
                         keyboardActions = KeyboardActions(onGo = { submit() }),
                         visualTransformation = PasswordVisualTransformation(),
-                        label = { Text(labels.passcodeHint) })
+                        label = { Text(localizedCopy(labels.passcodeHint)) })
                 }
             }, confirmButton = { TextButton(onClick = submit, enabled = MonitorWatcherPasscodeRule.answer(draft) != null) {
-                    Text(labels.connect)
+                    Text(localizedCopy(labels.connect))
                 } },
-                dismissButton = { TextButton(onClick = onLeave) { Text(labels.cancel) } })
+                dismissButton = { TextButton(onClick = onLeave) { Text(localizedCopy(labels.cancel)) } })
         }
     }
 }
@@ -118,10 +119,10 @@ public fun MonitorWatcherControlKey(text: String, accented: Boolean, onClick: ()
             .border(1.dp, if (accented) accent else Color.White.copy(alpha = .25f), CircleShape)
             .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, color = if (accented) accent else Color.White, fontSize = 12.sp,
+        Text(localizedCopy(text), color = if (accented) accent else Color.White, fontSize = 12.sp,
             fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
         if (holderName != null) {
-            Text(holderName, color = Color.White.copy(alpha = .7f), fontSize = 12.sp,
+            Text(localizedCopy(holderName), color = Color.White.copy(alpha = .7f), fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
     }

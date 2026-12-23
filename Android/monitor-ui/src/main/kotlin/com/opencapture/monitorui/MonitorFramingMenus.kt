@@ -41,7 +41,7 @@ import com.opencapture.opencine.media.MonitorDesqueezeDirection
 import com.opencapture.opencine.media.MonitorAnamorphicDesqueeze
 
 @Composable
-fun MonitorAssistHelp(text: String) { Text(text, color = MonitorPalette.muted, fontSize = 13.sp) }
+fun MonitorAssistHelp(text: String) { Text(localizedCopy(text), color = MonitorPalette.muted, fontSize = 13.sp) }
 
 @Composable
 fun MonitorAudioMenu(orientation: MonitorAudioOrientation, onOrientation: (MonitorAudioOrientation) -> Unit,
@@ -107,7 +107,7 @@ fun MonitorGuidesMenu(family: MonitorGuideFamily, selected: Set<MonitorGuideAspe
             val active = family == option
             MonitorTab(active, { onFamily(option) }, Modifier.weight(1f), separator = index > 0,
                 accessibilityLabel = option.label) {
-                Text(option.label, color = if (active) MonitorPalette.accent else MonitorPalette.muted,
+                Text(localizedCopy(option.label), color = if (active) MonitorPalette.accent else MonitorPalette.muted,
                     style = MonitorTypography.text(13f, FontWeight.SemiBold), maxLines = 1)
             }
         }
@@ -213,7 +213,7 @@ private fun MonitorGuideSafeAreaRows(kind: MonitorGuideSafeAreaKind, areas: Moni
                         contentDescription = "${kind.title} size"
                         stateDescription = label
                     })
-                Text(label, style = MonitorTypography.text(12f, FontWeight.Medium), color = MonitorPalette.text)
+                Text(localizedCopy(label), style = MonitorTypography.text(12f, FontWeight.Medium), color = MonitorPalette.text)
             }
         }
     }

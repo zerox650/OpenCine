@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -483,8 +484,8 @@ private fun LayoutPicker(
                     LayoutGlyph(layout, if (chosen) MonitorPalette.accent else MonitorPalette.text,
                         Modifier.size(34.dp, 22.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(layout.title, color = MonitorPalette.text, style = MonitorTypography.text(14f, FontWeight.Medium))
-                        if (!fits) Text(limit, color = MonitorPalette.muted, style = MonitorTypography.text(10f))
+                        Text(localizedCopy(layout.title), color = MonitorPalette.text, style = MonitorTypography.text(14f, FontWeight.Medium))
+                        if (!fits) Text(localizedCopy(limit), color = MonitorPalette.muted, style = MonitorTypography.text(10f))
                     }
                     if (chosen) MonitorIcon(MonitorIcon.CHECK, null, Modifier.size(16.dp), MonitorPalette.accent)
                 }
@@ -579,7 +580,7 @@ private fun ReconnectLastButton(
     ) {
         MonitorIcon(button.icon, null, Modifier.size(16.dp), MonitorPalette.accent)
         if (!compact) {
-            Text(button.title, color = MonitorPalette.accent, maxLines = 1,
+            Text(localizedCopy(button.title), color = MonitorPalette.accent, maxLines = 1,
                 style = MonitorTypography.text(12f, FontWeight.SemiBold))
         }
     }
@@ -619,13 +620,13 @@ private fun ReadoutValue(
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(readout.value, color = MonitorPalette.text,
+        Text(localizedCopy(readout.value), color = MonitorPalette.text,
             style = MonitorTypography.readout(valueSize, FontWeight.SemiBold), maxLines = 1)
-        Text(readout.title, color = MonitorPalette.muted,
+        Text(localizedCopy(readout.title), color = MonitorPalette.muted,
             style = MonitorTypography.text(titleSize, FontWeight.SemiBold), maxLines = 1)
         DropdownMenu(expanded = open && LocalMultiviewStageVisible.current, onDismissRequest = { open = false }) {
             readout.choices.forEach { name ->
-                DropdownMenuItem(text = { Text(name) }, onClick = {
+                DropdownMenuItem(text = { Text(localizedCopy(name)) }, onClick = {
                     open = false
                     actions.choose(slot, index, name)
                 })
@@ -922,7 +923,7 @@ public fun MultiviewRecordConfirmation(
                 Text(prompt ?: if (stopping) stringResource(R.string.appkit_stop_recording) else stringResource(R.string.appkit_start_recording), color = MonitorPalette.text,
                     style = MonitorTypography.text(16f, FontWeight.SemiBold))
                 (single ?: "All connected cameras".takeIf { prompt == null })?.let {
-                    Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(13f))
+                    Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(13f))
                 }
                 TextButton(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) {
                     Text(if (stopping) stringResource(R.string.appkit_stop) else stringResource(R.string.appkit_start),
@@ -1032,7 +1033,7 @@ private fun TileView(
                     containerColor = Color.Transparent, shadowElevation = 0.dp,
                 ) {
                     tile.failure?.let { message ->
-                        Text(message, modifier = Modifier.widthIn(max = 280.dp).padding(12.dp),
+                        Text(localizedCopy(message), modifier = Modifier.widthIn(max = 280.dp).padding(12.dp),
                             style = MonitorTypography.text(12f))
                     }
                     CameraMenuHeader(tile)
@@ -1084,7 +1085,7 @@ private fun TileView(
                     )
                 }
             } else if (!clean) {
-                Text(letter, color = MonitorPalette.muted.copy(alpha = 0.35f),
+                Text(localizedCopy(letter), color = MonitorPalette.muted.copy(alpha = 0.35f),
                     style = MonitorTypography.text(16f), modifier = Modifier.align(Alignment.Center))
             }
         }
@@ -1111,15 +1112,15 @@ private fun TileView(
 @Composable
 private fun CameraMenuHeader(tile: MultiviewTile) {
     Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-        Text(tile.name, style = MonitorTypography.text(14f, FontWeight.SemiBold))
-        Text(tile.model, style = MonitorTypography.text(12f))
+        Text(localizedCopy(tile.name), style = MonitorTypography.text(14f, FontWeight.SemiBold))
+        Text(localizedCopy(tile.model), style = MonitorTypography.text(12f))
         Text(stringResource(R.string.appkit_tc_x, tile.timecode ?: MultiviewTally.UNAVAILABLE), style = MonitorTypography.readout(12f))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             MonitorBatteryOutlineRow(tile.battery ?: -1, tile.charging, camera = true, tile.batteryBars, tile.batteryBarCount)
-            Text(tile.storage, style = MonitorTypography.text(12f))
+            Text(localizedCopy(tile.storage), style = MonitorTypography.text(12f))
         }
-        Text("${tile.formatLine} · ${tile.tally}", style = MonitorTypography.text(12f))
-        tile.note?.let { Text(it, style = MonitorTypography.text(12f)) }
+        Text(localizedCopy("${tile.formatLine} · ${tile.tally}"), style = MonitorTypography.text(12f))
+        tile.note?.let { Text(localizedCopy(it), style = MonitorTypography.text(12f)) }
     }
 }
 
@@ -1128,7 +1129,7 @@ private fun PopupAction(
     title: String, enabled: Boolean, destructive: Boolean, feedback: () -> Unit, onClick: () -> Unit,
 ) {
     Text(
-        title,
+        localizedCopy(title),
         color = if (destructive) MonitorPalette.recording else MonitorPalette.text,
         style = MonitorTypography.text(14f, FontWeight.Medium),
         maxLines = 2,
@@ -1151,9 +1152,9 @@ private fun StatusCard(tile: MultiviewTile, actions: MultiviewStageActions, slot
         if (status.inProgress) {
             CircularProgressIndicator(Modifier.size(22.dp), color = MonitorPalette.text, strokeWidth = 2.dp)
         }
-        Text(status.detail, color = MonitorPalette.text, textAlign = TextAlign.Center, style = MonitorTypography.text(13f))
+        Text(localizedCopy(status.detail), color = MonitorPalette.text, textAlign = TextAlign.Center, style = MonitorTypography.text(13f))
         tile.footnote?.let {
-            Text(it, color = MonitorPalette.text, textAlign = TextAlign.Center, style = MonitorTypography.text(12f))
+            Text(localizedCopy(it), color = MonitorPalette.text, textAlign = TextAlign.Center, style = MonitorTypography.text(12f))
         }
         val offered = status.actions
         // A lone first action takes its own row; the last two share one, as Reconnect and Remove.
@@ -1179,7 +1180,7 @@ private fun PillButton(action: MultiviewCameraAction, actions: MultiviewStageAct
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            action.title,
+            localizedCopy(action.title),
             color = if (action.kind == MultiviewCameraAction.Kind.DESTRUCTIVE) MonitorPalette.recording
             else MonitorPalette.accent,
             style = MonitorTypography.text(15f, FontWeight.SemiBold),
@@ -1215,7 +1216,7 @@ private fun TileOverlay(
                     .padding(horizontal = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(status.text, color = Color.White,
+                Text(localizedCopy(status.text), color = Color.White,
                     style = MonitorTypography.text(if (compact) 8f else 12f, FontWeight.SemiBold),
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
@@ -1255,16 +1256,16 @@ private fun TileChrome(
                         RoundedCornerShape(4.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(letter, color = if (focused) Color.Black else Color.White,
+                Text(localizedCopy(letter), color = if (focused) Color.Black else Color.White,
                     style = MonitorTypography.text(if (compact) 9f else 13f, FontWeight.Bold))
             }
             Column(Modifier.weight(1f)) {
-                Text(tile.name, color = Color.White,
+                Text(localizedCopy(tile.name), color = Color.White,
                     style = MonitorTypography.text(if (narrow) 9f else if (compact) 10f else 13f, FontWeight.SemiBold),
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (!short) {
                     val timecode = tile.timecode ?: MultiviewTally.UNAVAILABLE
-                    Text(tile.model, color = Color.White.copy(alpha = 0.7f), style = MonitorTypography.text(small),
+                    Text(localizedCopy(tile.model), color = Color.White.copy(alpha = 0.7f), style = MonitorTypography.text(small),
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(stringResource(R.string.appkit_tc_x, timecode), color = Color.White, style = MonitorTypography.readout(small),
                         maxLines = 1, modifier = Modifier.semantics { contentDescription = "Timecode $timecode" })
@@ -1284,17 +1285,17 @@ private fun TileChrome(
             Modifier.fillMaxWidth().align(Alignment.BottomCenter).padding(start = footerStart.dp).padding(edge),
         ) {
             if (!compact) {
-                Text(tile.formatLine, color = Color.White.copy(alpha = 0.75f), style = MonitorTypography.text(small),
+                Text(localizedCopy(tile.formatLine), color = Color.White.copy(alpha = 0.75f), style = MonitorTypography.text(small),
                     maxLines = 1)
             }
             tile.tileNote?.let {
-                Text(it, color = Amber, style = MonitorTypography.text(small, FontWeight.Medium), maxLines = 1,
+                Text(localizedCopy(it), color = Amber, style = MonitorTypography.text(small, FontWeight.Medium), maxLines = 1,
                     overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.End))
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 BatteryPill(tile.battery, tile.batteryBars, tile.batteryBarCount)
-                Text(tile.storage, color = Color.White, style = MonitorTypography.readout(small), maxLines = 1,
+                Text(localizedCopy(tile.storage), color = Color.White, style = MonitorTypography.readout(small), maxLines = 1,
                     modifier = (if (values == null) Modifier.weight(1f) else Modifier)
                         .semantics { contentDescription = "Storage ${tile.storage}" })
                 if (values != null) {
@@ -1409,9 +1410,9 @@ public fun MultiviewCameraPicker(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(row.title, color = MonitorPalette.text, maxLines = 2, style = MonitorTypography.text(16f))
+                        Text(localizedCopy(row.title), color = MonitorPalette.text, maxLines = 2, style = MonitorTypography.text(16f))
                         row.detail?.let {
-                            Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(12f))
+                            Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(12f))
                         }
                     }
                     MonitorIcon(
@@ -1433,7 +1434,7 @@ public fun MultiviewCameraPicker(
                 }
             }
             footer?.let {
-                Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(13f),
+                Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(13f),
                     modifier = Modifier.padding(top = 4.dp))
             }
         }

@@ -64,10 +64,12 @@ public enum RecordBlock: String, CaseIterable, Sendable {
     public var notice: String { Self.noticePrefix + detail }
 
     /// False for a short-lived state (the last take still writing, a busy camera, a take already
-    /// running): it dims the record control but is not announced when it appears.
+    /// running) or for `.photoMode` (the body's lever is already showing photo chrome, so a red
+    /// "not recording" banner on connect is a false alarm): it dims the record control and still
+    /// names a refused Record command, but is not announced when it appears.
     public var isAnnounced: Bool {
         switch self {
-        case .stillWriting, .alreadyRecording, .cameraBusy: false
+        case .stillWriting, .alreadyRecording, .cameraBusy, .photoMode: false
         default: true
         }
     }

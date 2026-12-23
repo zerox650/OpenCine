@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -83,13 +84,13 @@ public fun MonitorOperatorCacheSettings(
         clearing = value.clearing, cacheHelp = cacheHelp, scopeHelp = scopeHelp, clearHelp = clearHelp,
         onCacheOriginals = onCacheOriginals, clear = model::requestClear, feedback = feedback,
         cacheLimit = cacheLimit, onCacheLimit = onCacheLimit)
-    value.clearSummary?.let { Text(it, color = summaryColor) }
+    value.clearSummary?.let { Text(localizedCopy(it), color = summaryColor) }
     if (value.readFailed || value.clearFailed) Text(value.failure ?: if (value.clearFailed) clearFailureLabel else readFailureLabel,
         color = MonitorPalette.accent)
     if (value.confirmationPresented) AlertDialog(
         onDismissRequest = model::cancelConfirmation,
         title = { Text(stringResource(R.string.controls_clear_cache), color = LiveDesign.text) },
-        text = { Text(clearHelp, color = LiveDesign.muted) },
+        text = { Text(localizedCopy(clearHelp), color = LiveDesign.muted) },
         confirmButton = { TextButton(onClick = model::clear) { Text(stringResource(R.string.controls_clear), color = MonitorPalette.recording) } },
         dismissButton = { TextButton(onClick = model::cancelConfirmation) { Text(stringResource(R.string.controls_cancel), color = LiveDesign.muted) } },
         containerColor = LiveDesign.surface,

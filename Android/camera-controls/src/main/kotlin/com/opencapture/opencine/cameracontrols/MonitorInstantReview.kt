@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -134,7 +135,7 @@ fun MonitorInstantReview(
             }
             infoLine?.let { info ->
                 Text(
-                    info,
+                    localizedCopy(info),
                     style = LiveType.mono(Layout.INFO_FONT_SIZE, FontWeight.SemiBold),
                     color = LiveDesign.text.copy(alpha = 0.85f),
                     maxLines = 1,

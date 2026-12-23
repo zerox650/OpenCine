@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -492,7 +493,7 @@ private fun LiveGimbalWaypointMarks(model: GimbalChromeHost, feed: MonitorRect, 
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    slot.letter,
+                    localizedCopy(slot.letter),
                     color = LiveDesign.text,
                     style = LiveType.ui(13f, FontWeight.Bold),
                 )
@@ -685,7 +686,7 @@ private fun LiveGimbalEditor(model: GimbalChromeHost, program: GimbalProgram, ru
             }
         }
         zoomNote?.let {
-            Text(it, color = LiveDesign.muted, style = LiveType.ui(10f),
+            Text(localizedCopy(it), color = LiveDesign.muted, style = LiveType.ui(10f),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("motion.zoomNote"))
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp).testTag("motion.actions"),
@@ -775,7 +776,7 @@ private fun RecordedMoveEditor(controller: TeachRepeatController, model: GimbalC
                 phase == Phase.STEERING -> limit
                 else -> "$status · $limit"
             }
-            Text(label, color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold))
+            Text(localizedCopy(label), color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (phase == Phase.STEERING || (phase == Phase.TEACHING && !controller.awaitingSave)) {
                     Chip(stringResource(R.string.teach_center), false, Modifier.weight(1f).height(44.dp),
@@ -864,10 +865,10 @@ private fun waypointRow(
             Box(Modifier.size(22.dp).background(
                 if (set) LiveDesign.accentDim else LiveDesign.glassBright, CircleShape),
                 contentAlignment = Alignment.Center) {
-                Text(slot.letter, color = if (set) LiveDesign.accent else LiveDesign.muted,
+                Text(localizedCopy(slot.letter), color = if (set) LiveDesign.accent else LiveDesign.muted,
                     style = LiveType.ui(10f, FontWeight.Bold))
             }
-            Text(readout, color = if (set) LiveDesign.text else LiveDesign.secondary,
+            Text(localizedCopy(readout), color = if (set) LiveDesign.text else LiveDesign.secondary,
                 style = LiveType.ui(10f, FontWeight.Medium), maxLines = 1,
                 modifier = Modifier.weight(1f))
             Box(Modifier.height(44.dp).widthIn(min = 44.dp)
@@ -996,7 +997,7 @@ private fun Chip(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            title,
+            localizedCopy(title),
             color = if (selected) LiveDesign.background else LiveDesign.text,
             style = LiveType.ui(if (compact) 12f else 13f, FontWeight.SemiBold),
         )

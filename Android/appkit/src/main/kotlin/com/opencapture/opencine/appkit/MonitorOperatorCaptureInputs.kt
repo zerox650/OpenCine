@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -461,7 +462,7 @@ public fun monitorOperatorCapturePlacement(layout: MonitorFieldLayout, top: Bool
     Row(Modifier.fillMaxWidth().then(if (!showsClose) Modifier.height(MonitorLayoutPolicy.CAPTURE_HEADER_HEIGHT.dp) else Modifier),
         verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text(title, style = MonitorTypography.text(9f, FontWeight.SemiBold).copy(letterSpacing = 1.8.sp), maxLines = 1)
+            Text(localizedCopy(title), style = MonitorTypography.text(9f, FontWeight.SemiBold).copy(letterSpacing = 1.8.sp), maxLines = 1)
             Text(subtitle.uppercase(), style = MonitorTypography.text(8.5f).copy(letterSpacing = 1.19.sp),
                 color = MonitorPalette.faint, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(bottom = 2.dp))
         }

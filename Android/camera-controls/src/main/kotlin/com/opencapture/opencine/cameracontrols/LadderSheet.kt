@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Rect as AndroidRect
@@ -228,10 +229,10 @@ fun <K> LadderSheet(
     ) {
         if (!chromeless) SheetHeader(presentation.title, presentation.subtitle, onClose)
         if (!error.isNullOrBlank()) {
-            Text(error, style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.destructive, maxLines = 2)
+            Text(localizedCopy(error), style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.destructive, maxLines = 2)
         }
         if (!unavailable.isNullOrBlank()) {
-            Text(unavailable, style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.muted, maxLines = 2)
+            Text(localizedCopy(unavailable), style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.muted, maxLines = 2)
         }
         val lockBanner = presentation.lockBanner
         if (gates.showBanner && !lockBanner.isNullOrBlank()) {
@@ -242,7 +243,7 @@ fun <K> LadderSheet(
             ) {
                 MonitorIcon(MonitorIcon.LOCK, null, Modifier.size(14.dp), LiveDesign.accent.copy(alpha = 0.9f))
                 Text(
-                    lockBanner,
+                    localizedCopy(lockBanner),
                     style = LiveType.ui(11.5f, FontWeight.Medium),
                     color = LiveDesign.accent.copy(alpha = 0.9f),
                     maxLines = 2,
@@ -263,7 +264,7 @@ fun <K> LadderSheet(
                     } }
             when {
                 unavailableDrum != null -> unavailableDrum.message?.let {
-                    Text(it, color = LiveDesign.muted)
+                    Text(localizedCopy(it), color = LiveDesign.muted)
                 }
                 hostedField != null && control == null -> Unit
                 formats != null -> {
@@ -413,7 +414,7 @@ private fun StepButton(step: LadderStep, enabled: Boolean, onStep: (LadderStep) 
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            step.label,
+            localizedCopy(step.label),
             style = LiveType.ui(11f, FontWeight.SemiBold),
             color = if (step.selected) LiveDesign.accent else LiveDesign.text,
             maxLines = 1,
@@ -499,7 +500,7 @@ private fun TintPad(
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                shown,
+                localizedCopy(shown),
                 style = LiveType.ui(17f, FontWeight.SemiBold),
                 color = if (shown == "Neutral") LiveDesign.muted else LiveDesign.accent,
                 maxLines = 1,
@@ -508,7 +509,7 @@ private fun TintPad(
             val atNeutral = gm == 0 && (!horizontal || ab == 0)
             TintReset(enabled = enabled && !atNeutral) { emit(0, 0) }
             if (!help.isNullOrBlank()) {
-                Text(help, style = LiveType.ui(11f), color = LiveDesign.muted)
+                Text(localizedCopy(help), style = LiveType.ui(11f), color = LiveDesign.muted)
             }
         }
     }

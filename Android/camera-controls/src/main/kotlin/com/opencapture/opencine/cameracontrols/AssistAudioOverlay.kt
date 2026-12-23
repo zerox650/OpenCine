@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
@@ -71,13 +72,13 @@ public fun AssistAudioOverlay(state: MonitorAssistState, levels: MonitorAudioMet
                 MonitorAudioMeter(levels?.left?.levelDB ?: -60.0, levels?.left?.peakDB ?: -60.0,
                     levels?.right?.levelDB ?: -60.0, levels?.right?.peakDB ?: -60.0,
                     MonitorAudioOrientation.VERTICAL, showDB = false, modifier = Modifier.matchParentSize())
-                if (levels == null) unavailableLabel?.let { Text(it, style = MonitorTypography.text(6f, FontWeight.Bold),
+                if (levels == null) unavailableLabel?.let { Text(localizedCopy(it), style = MonitorTypography.text(6f, FontWeight.Bold),
                     color = MonitorPalette.muted.copy(alpha = .74f)) }
             }
             Column(Modifier.padding(bottom = 5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (provenance != null) Text(provenance, style = MonitorTypography.text(6f, FontWeight.Bold),
+                if (provenance != null) Text(localizedCopy(provenance), style = MonitorTypography.text(6f, FontWeight.Bold),
                     color = MonitorPalette.accent.copy(alpha = .88f), maxLines = 2)
-                else caption?.let { Text(it, style = MonitorTypography.text(8f, FontWeight.Bold),
+                else caption?.let { Text(localizedCopy(it), style = MonitorTypography.text(8f, FontWeight.Bold),
                     color = MonitorPalette.text.copy(alpha = .72f), maxLines = 2) }
             }
         }

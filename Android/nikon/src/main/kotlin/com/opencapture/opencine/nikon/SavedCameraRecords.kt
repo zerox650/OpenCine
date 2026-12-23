@@ -232,13 +232,17 @@ object SavedCameraRecords {
     }
 
     /**
-     * `ap*`, `softap*` and `swlan*` are the SoftAP names OEMs ship, and `wlan1` is the second
-     * radio. `wlan0` is always the station and never matches, so the network the operator is on
-     * can never read as this phone's own hotspot.
+     * `ap*`, `softap*` and `swlan*` are the SoftAP names OEMs ship, and `wlan1`, `wlan2`, ... are
+     * secondary radios (Xiaomi/HyperOS brings the hotspot up on `wlan2`). `wlan0` is always the
+     * station and never matches, so the network the operator is on can never read as this phone's
+     * own hotspot.
      */
     private fun isHotspotInterfaceName(name: String): Boolean {
         val folded = name.trim().lowercase(Locale.ROOT)
-        return folded == "wlan1" || folded.startsWith("ap") || folded.startsWith("softap") || folded.startsWith("swlan")
+        if (folded == "wlan0") return false
+        val suffix = folded.removePrefix("wlan")
+        if (folded.startsWith("wlan") && suffix.all { it.isDigit() }) return suffix.isNotEmpty()
+        return folded.startsWith("ap") || folded.startsWith("softap") || folded.startsWith("swlan")
     }
 
     /** Swift `describesSameSetup`: the same camera reached by the same kind of path. */

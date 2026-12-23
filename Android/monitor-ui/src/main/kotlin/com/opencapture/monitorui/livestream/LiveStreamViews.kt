@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.livestream
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -166,14 +167,14 @@ fun LiveStreamSettingsCard(state: LiveStreamState, actions: LiveStreamActions) {
     }
     if (removing) {
         AlertDialog(onDismissRequest = { removing = false },
-            title = { Text(LiveStreamCopy.REMOVE_TITLE) },
+            title = { Text(localizedCopy(LiveStreamCopy.REMOVE_TITLE)) },
             text = { Text(LiveStreamCopy.removeMessage(selected.name)) },
             confirmButton = {
                 TextButton(onClick = { removing = false; actions.removeKey() }) {
-                    Text(LiveStreamCopy.REMOVE, color = MonitorPalette.recording)
+                    Text(localizedCopy(LiveStreamCopy.REMOVE), color = MonitorPalette.recording)
                 }
             },
-            dismissButton = { TextButton(onClick = { removing = false }) { Text(LiveStreamCopy.CANCEL) } })
+            dismissButton = { TextButton(onClick = { removing = false }) { Text(localizedCopy(LiveStreamCopy.CANCEL)) } })
     }
 }
 
@@ -256,7 +257,7 @@ private fun LiveStreamField(
         decorationBox = { field ->
             Box(Modifier.fillMaxWidth().background(MonitorPalette.background.copy(alpha = 0.5f), shape)
                 .border(1.dp, MonitorPalette.border, shape).padding(horizontal = 10.dp, vertical = 9.dp)) {
-                if (value.isEmpty()) Text(placeholder, style = noteStyle, color = MonitorPalette.faint)
+                if (value.isEmpty()) Text(localizedCopy(placeholder), style = noteStyle, color = MonitorPalette.faint)
                 field()
             }
         })
@@ -264,7 +265,7 @@ private fun LiveStreamField(
 
 @Composable
 private fun Note(text: String, tag: String, color: Color) {
-    Text(text, style = noteStyle, color = color, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(tag))
+    Text(localizedCopy(text), style = noteStyle, color = color, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(tag))
 }
 
 /** What the Go live control shows in each state (title, caption, label, hint), per the contract. */
@@ -336,7 +337,7 @@ fun LiveStreamMonitorControls(
         val ended = state.phase as? LiveStreamPhase.Ended
         state.notice?.let { notice ->
             Bubble(Modifier.testTag(LiveStreamIds.NOTICE)) {
-                Text(notice, style = noteStyle, color = MonitorPalette.text)
+                Text(localizedCopy(notice), style = noteStyle, color = MonitorPalette.text)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (ended?.end == LiveStreamEnd.Background) {
                         MonitorSettingsActionPill(LiveStreamCopy.RESTART, modifier = Modifier.testTag(LiveStreamIds.RESTART),
@@ -371,21 +372,21 @@ fun LiveStreamMonitorControls(
                         }
                     }
                 } else {
-                    TextButton(onClick = { confirmingStart = false; onStart() }) { Text(LiveStreamCopy.GO_LIVE) }
+                    TextButton(onClick = { confirmingStart = false; onStart() }) { Text(localizedCopy(LiveStreamCopy.GO_LIVE)) }
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmingStart = false }) { Text(LiveStreamCopy.CANCEL) } })
+            dismissButton = { TextButton(onClick = { confirmingStart = false }) { Text(localizedCopy(LiveStreamCopy.CANCEL)) } })
     }
     if (confirmingStop) {
         AlertDialog(onDismissRequest = { confirmingStop = false },
-            title = { Text(LiveStreamCopy.STOP_TITLE) },
-            text = { Text(LiveStreamCopy.STOP_MESSAGE) },
+            title = { Text(localizedCopy(LiveStreamCopy.STOP_TITLE)) },
+            text = { Text(localizedCopy(LiveStreamCopy.STOP_MESSAGE)) },
             confirmButton = {
                 TextButton(onClick = { confirmingStop = false; actions.stop() }) {
-                    Text(LiveStreamCopy.END_STREAM, color = MonitorPalette.recording)
+                    Text(localizedCopy(LiveStreamCopy.END_STREAM), color = MonitorPalette.recording)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmingStop = false }) { Text(LiveStreamCopy.KEEP_STREAMING) } })
+            dismissButton = { TextButton(onClick = { confirmingStop = false }) { Text(localizedCopy(LiveStreamCopy.KEEP_STREAMING)) } })
     }
 }
 
@@ -416,7 +417,7 @@ private fun GoLiveControl(look: LiveStreamControlLook, stops: Boolean, onTap: ()
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
             ) {
                 if (!look.live) MonitorIcon(MonitorIcon.RADIO, null, Modifier.size(15.dp), ink)
-                Text(look.title, style = MonitorTypography.readout(13f, FontWeight.SemiBold), color = ink,
+                Text(localizedCopy(look.title), style = MonitorTypography.readout(13f, FontWeight.SemiBold), color = ink,
                     maxLines = 1, modifier = Modifier.padding(vertical = 4.dp))
                 // The inline stop: part of the one control, so it asks the same stop confirmation.
                 if (stops) Box(Modifier.size(26.dp).background(Color.White.copy(alpha = if (look.live) .22f else .12f), shape),
@@ -425,7 +426,7 @@ private fun GoLiveControl(look: LiveStreamControlLook, stops: Boolean, onTap: ()
                 }
             }
         }
-        look.caption?.let { Text(it, style = noteStyle, color = MonitorPalette.muted) }
+        look.caption?.let { Text(localizedCopy(it), style = noteStyle, color = MonitorPalette.muted) }
     }
 }
 
@@ -496,13 +497,13 @@ fun LiveStreamRootPill(state: LiveStreamState, actions: LiveStreamActions, modif
     }
     if (confirmingStop) {
         AlertDialog(onDismissRequest = { confirmingStop = false },
-            title = { Text(LiveStreamCopy.STOP_TITLE) },
-            text = { Text(LiveStreamCopy.STOP_MESSAGE) },
+            title = { Text(localizedCopy(LiveStreamCopy.STOP_TITLE)) },
+            text = { Text(localizedCopy(LiveStreamCopy.STOP_MESSAGE)) },
             confirmButton = {
                 TextButton(onClick = { confirmingStop = false; actions.stop() }) {
-                    Text(LiveStreamCopy.END_STREAM, color = MonitorPalette.recording)
+                    Text(localizedCopy(LiveStreamCopy.END_STREAM), color = MonitorPalette.recording)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmingStop = false }) { Text(LiveStreamCopy.KEEP_STREAMING) } })
+            dismissButton = { TextButton(onClick = { confirmingStop = false }) { Text(localizedCopy(LiveStreamCopy.KEEP_STREAMING)) } })
     }
 }

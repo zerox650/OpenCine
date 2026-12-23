@@ -55,7 +55,7 @@ fun <Value> MonitorToolInspector(selection: MonitorInspectorTool<Value>, tools: 
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             glyph(tool.value, tint, Modifier.size(15.dp))
-                            Text(tool.label, color = tint, style = MonitorTypography.text(9f, FontWeight.SemiBold), maxLines = 1)
+                            Text(localizedCopy(tool.label), color = tint, style = MonitorTypography.text(9f, FontWeight.SemiBold), maxLines = 1)
                         }
                     }
                 }

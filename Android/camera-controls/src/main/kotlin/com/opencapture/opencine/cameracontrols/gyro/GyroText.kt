@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
@@ -19,8 +20,7 @@ import com.opencapture.monitorui.MonitorTypography
 /** The 12 sp letter-spaced gray line above a title. */
 @Composable
 internal fun GyroOverline(text: String, textAlign: TextAlign, modifier: Modifier = Modifier) {
-    Text(
-        text = text.uppercase(),
+    Text(text = localizedCopy(text.uppercase()),
         modifier = modifier.fillMaxWidth(),
         color = GyroPalette.overline,
         textAlign = textAlign,
@@ -31,8 +31,7 @@ internal fun GyroOverline(text: String, textAlign: TextAlign, modifier: Modifier
 /** A screen title, marked as a heading for TalkBack. */
 @Composable
 internal fun GyroTitle(text: String, textAlign: TextAlign, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
+    Text(text = localizedCopy(text),
         modifier = modifier.fillMaxWidth().semantics { heading() },
         color = MonitorPalette.text,
         textAlign = textAlign,
@@ -43,8 +42,7 @@ internal fun GyroTitle(text: String, textAlign: TextAlign, modifier: Modifier = 
 /** Supporting copy under a title. */
 @Composable
 internal fun GyroBody(text: String, textAlign: TextAlign, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
+    Text(text = localizedCopy(text),
         modifier = modifier.fillMaxWidth(),
         color = GyroPalette.body,
         textAlign = textAlign,

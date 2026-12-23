@@ -565,6 +565,32 @@ class SavedCameraRecordsTest {
     }
 
     /**
+     * Xiaomi/HyperOS brings the hotspot up on wlan2 (10.60.x.x), not the historic swlan/ap
+     * names. An armed hotspot watch only fills when this interface yields a subnet base; without
+     * it every camera reads as a Wi-Fi host and "Add setup > hotspot" can never connect.
+     */
+    @Test
+    fun `hotspot bases include secondary wlan radios such as wlan2`() {
+        val interfaces =
+            listOf(
+                NikonLocalInterface("wlan0", "192.168.31.61"),
+                NikonLocalInterface("wlan2", "10.60.255.219"),
+            )
+        val bases = SavedCameraRecords.phoneHotspotSubnetBases(interfaces)
+        assertEquals(setOf("10.60.255"), bases)
+
+        assertTrue(SavedCameraRecords.isPhoneHotspotHost("10.60.255.42", bases))
+        // The station network is still not this phone's hotspot.
+        assertFalse(SavedCameraRecords.isPhoneHotspotHost("192.168.31.80", bases))
+        // wlan0 alone still means no hotspot is up.
+        assertTrue(
+            SavedCameraRecords.phoneHotspotSubnetBases(
+                listOf(NikonLocalInterface("wlan0", "10.60.255.9"))
+            ).isEmpty()
+        )
+    }
+
+    /**
      * The wizard saves its record BEFORE the body confirmation, and an abandoned pairing has to
      * take that row back out, but only the row it created. A re-pair of a camera the operator
      * already has must report nothing, or walking away from a failed re-pair would cost them the

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -171,13 +172,11 @@ private fun TakeDetails(entry: GyroLogEntry) {
                 Modifier.fillMaxWidth().padding(vertical = 9.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(
-                    text = row.first,
+                Text(text = localizedCopy(row.first),
                     color = GyroPalette.overline,
                     style = MonitorTypography.text(14f),
                 )
-                Text(
-                    text = row.second,
+                Text(text = localizedCopy(row.second),
                     color = MonitorPalette.text,
                     style = MonitorTypography.text(14f, FontWeight.Medium),
                 )

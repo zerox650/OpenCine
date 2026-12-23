@@ -49,6 +49,9 @@ fun MonitorValueDrum(options: List<String>, selection: String, modifier: Modifie
     displayPosition: Float? = null, dimDisabled: Boolean = true,
     onDetent: () -> Unit = {}, hint: String? = null, onSelect: (String) -> Unit) {
     if (options.isEmpty()) return
+    // Local fork only: translate the visible drum labels. The original option
+    // values stay intact for selection, marked values and camera writes.
+    val displayOptions = options.map { localizedCopy(it) }
     var cursor by remember(options) { mutableFloatStateOf(options.indexOf(selection).coerceAtLeast(0).toFloat()) }
     var dragOrigin by remember(options) { mutableFloatStateOf(cursor) }
     var dragging by remember(options) { mutableStateOf(false) }
@@ -158,7 +161,7 @@ fun MonitorValueDrum(options: List<String>, selection: String, modifier: Modifie
             val x = center + distance * cell
             val edgeAlpha = (minOf(x, size.width - x) / (size.width * .14f)).coerceIn(0f, 1f)
             val tint = Color.White.copy(alpha = (.45f + .55f * emphasis) * edgeAlpha)
-            val text = options[index]
+            val text = displayOptions[index]
             val layout = textMeasurer.measure(text, MonitorTypography.readout(15f, if (index == base) FontWeight.SemiBold else FontWeight.Normal), maxLines = 1)
             val baseline = 44.dp.toPx()
             // iOS: a filled 8pt star 3pt after the value, centered with it and in the value's tint.

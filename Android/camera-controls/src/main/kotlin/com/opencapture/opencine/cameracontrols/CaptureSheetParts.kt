@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -100,7 +101,7 @@ fun ModeBar(
                 val detail = details.getOrNull(index)
                 if (detail == null) label() else Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     label()
-                    Text(detail, style = LiveType.mono(9.5f), color = if (active) LiveDesign.accent else LiveDesign.faint,
+                    Text(localizedCopy(detail), style = LiveType.mono(9.5f), color = if (active) LiveDesign.accent else LiveDesign.faint,
                         maxLines = 1)
                 }
             }
@@ -142,8 +143,8 @@ fun PrefToggle(
         .alpha(if (enabled || preview != null) 1f else .45f),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = LiveType.ui(11.5f, FontWeight.SemiBold))
-            Text(help, style = LiveType.ui(9.5f).copy(lineHeight = 13.3.sp), color = LiveDesign.faint)
+            Text(localizedCopy(title), style = LiveType.ui(11.5f, FontWeight.SemiBold))
+            Text(localizedCopy(help), style = LiveType.ui(9.5f).copy(lineHeight = 13.3.sp), color = LiveDesign.faint)
         }
         CaptureSwitchGraphic(checked)
     }

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +45,7 @@ public fun AddSetupChooserView(
     @Composable fun option(value: AddSetupOption, modifier: Modifier) {
         Column(modifier.background(MonitorPalette.tile, RoundedCornerShape(12.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(value.title, color = MonitorPalette.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(localizedCopy(value.title), color = MonitorPalette.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 value.badge?.let { badge ->
                     Text(
                         badge.uppercase(), color = MonitorPalette.accent, fontSize = 9.sp, fontWeight = FontWeight.Bold,
@@ -52,19 +53,19 @@ public fun AddSetupChooserView(
                     )
                 }
             }
-            Text(value.detail, color = MonitorPalette.muted, fontSize = 12.5.sp, lineHeight = 17.sp)
+            Text(localizedCopy(value.detail), color = MonitorPalette.muted, fontSize = 12.5.sp, lineHeight = 17.sp)
             TextButton(onClick = { chooser.select(value.id, onSelect) }, enabled = value.enabled, colors = chooserButtonColors(),
                 modifier = Modifier.testTag("${chooser.identifierPrefix}.${value.id}")) {
-                Text(value.actionTitle)
+                Text(localizedCopy(value.actionTitle))
             }
         }
     }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(chooser.title, color = MonitorPalette.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-        if (chooser.detail.isNotEmpty()) Text(chooser.detail, color = MonitorPalette.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        Text(localizedCopy(chooser.title), color = MonitorPalette.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        if (chooser.detail.isNotEmpty()) Text(localizedCopy(chooser.detail), color = MonitorPalette.muted, fontSize = 13.sp, lineHeight = 18.sp)
         chooser.notice?.let { notice ->
-            Text(notice.message, color = MonitorPalette.muted, fontSize = 12.5.sp)
-            TextButton(onClick = { onNoticeAction(notice.id) }, colors = chooserButtonColors()) { Text(notice.actionTitle) }
+            Text(localizedCopy(notice.message), color = MonitorPalette.muted, fontSize = 12.5.sp)
+            TextButton(onClick = { onNoticeAction(notice.id) }, colors = chooserButtonColors()) { Text(localizedCopy(notice.actionTitle)) }
         }
         if (horizontal && chooser.options.size == 2) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -73,7 +74,7 @@ public fun AddSetupChooserView(
         } else {
             chooser.options.forEach { option(it, Modifier.fillMaxWidth()) }
         }
-        chooser.footer?.let { Text(it, color = MonitorPalette.muted, fontSize = 12.sp) }
+        chooser.footer?.let { Text(localizedCopy(it), color = MonitorPalette.muted, fontSize = 12.sp) }
     }
 }
 
@@ -103,7 +104,7 @@ public fun AddSetupFlowView(flow: AddSetupFlow, modifier: Modifier = Modifier) {
             AddSetupChooserView(flow.chooser, onSelect = {
                 if (destination != null) selected = it.id else flow.onSelect(it)
             }, onNoticeAction = flow.onNoticeAction)
-            flow.cancelTitle?.let { TextButton(onClick = flow.onCancel, colors = chooserButtonColors()) { Text(it) } }
+            flow.cancelTitle?.let { TextButton(onClick = flow.onCancel, colors = chooserButtonColors()) { Text(localizedCopy(it)) } }
         }
     }
 }

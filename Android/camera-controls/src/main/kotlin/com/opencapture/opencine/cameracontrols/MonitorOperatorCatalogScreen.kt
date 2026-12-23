@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -221,7 +222,7 @@ public fun <P> MonitorOperatorCatalogScreen(
                 aspectRatio = aspectRatio)
         }, overlays = {
             library.deletionProgress?.let { progress -> MonitorMediaDeletionOverlay(progress, deletionDetail?.invoke(progress)) }
-            state.notice?.let { Text(it, Modifier.align(Alignment.BottomCenter).padding(24.dp), color = LiveDesign.text) }
+            state.notice?.let { Text(localizedCopy(it), Modifier.align(Alignment.BottomCenter).padding(24.dp), color = LiveDesign.text) }
         }, storageCards = presentation?.storage.orEmpty(),
             selectStorage = { filter(MonitorMediaGalleryFilterAction.Storage(it), popup = false) },
             close = { gallery.leave(); close() })
@@ -237,7 +238,7 @@ public fun <P> MonitorOperatorCatalogScreen(
         )
     }
     state.failure?.let { message ->
-        AlertDialog(onDismissRequest = gallery::dismissFailure, title = { Text(message) },
+        AlertDialog(onDismissRequest = gallery::dismissFailure, title = { Text(localizedCopy(message)) },
             confirmButton = { TextButton(onClick = gallery::dismissFailure) { Text(stringResource(R.string.controls_ok)) } })
     }
 }

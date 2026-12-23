@@ -254,7 +254,7 @@ fun <T> MonitorAssistPalette(tools: List<T>, portrait: Boolean, locked: Boolean,
                 style = MonitorTypography.text(7.5f, FontWeight.SemiBold).copy(letterSpacing = .75.sp),
                 maxLines = 1, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp))
             badge(tool)?.let {
-                Text(it, color = tint, style = MonitorTypography.text(7f, FontWeight.Bold),
+                Text(localizedCopy(it), color = tint, style = MonitorTypography.text(7f, FontWeight.Bold),
                     maxLines = 1, modifier = Modifier.align(Alignment.TopCenter).padding(top = 2.dp))
             }
         }

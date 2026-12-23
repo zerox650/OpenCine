@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import com.opencapture.opencine.appkit.LocalOperatorHaptics
@@ -398,7 +399,7 @@ fun LUTPicker(
                         }
                     }, Modifier.weight(1f).testTag("monitor.lut.tab.${library.title}"),
                         separator = index > 0, accessibilityLabel = library.title) {
-                        Text(library.title, style = LiveType.ui(13f, FontWeight.SemiBold),
+                        Text(localizedCopy(library.title), style = LiveType.ui(13f, FontWeight.SemiBold),
                             color = if (selected) LiveDesign.accent else LiveDesign.muted, maxLines = 1)
                     }
                 }
@@ -429,7 +430,7 @@ fun LUTPicker(
             }
             footer?.invoke()
             if (message != null) {
-                Text(message, color = LiveDesign.destructive, fontSize = 12.sp)
+                Text(localizedCopy(message), color = LiveDesign.destructive, fontSize = 12.sp)
             }
         }
     }
@@ -462,9 +463,9 @@ private fun DrumTab(library: LutPickerLibrary, contentHeight: Dp, onDelete: (Lut
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             empty.title?.let {
-                Text(it, color = LiveDesign.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(localizedCopy(it), color = LiveDesign.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
-            Text(empty.hint, color = LiveDesign.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
+            Text(localizedCopy(empty.hint), color = LiveDesign.muted, fontSize = 12.sp, textAlign = TextAlign.Center)
             empty.action?.let { action ->
                 Box(
                     Modifier.fillMaxWidth()
@@ -474,7 +475,7 @@ private fun DrumTab(library: LutPickerLibrary, contentHeight: Dp, onDelete: (Lut
                         .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(action.title, color = LiveDesign.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(localizedCopy(action.title), color = LiveDesign.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -505,7 +506,7 @@ private fun DrumTab(library: LutPickerLibrary, contentHeight: Dp, onDelete: (Lut
                     LutFilterRow(filter)
                 } else {
                     Text(
-                        library.caption,
+                        localizedCopy(library.caption),
                         style = LiveType.ui(11f, FontWeight.Medium),
                         color = LiveDesign.muted,
                         textAlign = TextAlign.Center,
@@ -541,7 +542,7 @@ private fun LutFilterRow(filter: LutPickerFilter) {
                     .chromeClickable { filter.onSelect(option) }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
-                Text(option, style = LiveType.ui(12f, FontWeight.SemiBold),
+                Text(localizedCopy(option), style = LiveType.ui(12f, FontWeight.SemiBold),
                     color = if (on) LiveDesign.accent else LiveDesign.muted, maxLines = 1)
             }
         }
@@ -587,7 +588,7 @@ private fun FilesTab(library: LutPickerLibrary, onDelete: (LutPickerEntry) -> Un
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            entry.title,
+                            localizedCopy(entry.title),
                             color = if (selected) LiveDesign.accent else LiveDesign.text,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -702,9 +703,9 @@ private fun LUTSplitDividerBar(boundary: Double, vertical: Boolean, onChange: (D
     val centered = boundary == com.opencapture.opencine.media.MonitorSplitComparison.CENTERED
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(MonitorLookSplitCopy.DIVIDER, style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.text)
+            Text(localizedCopy(MonitorLookSplitCopy.DIVIDER), style = LiveType.ui(11f, FontWeight.Medium), color = LiveDesign.text)
             Spacer(Modifier.weight(1f))
-            Text(MonitorLookSplitCopy.CENTER, style = LiveType.ui(11f, FontWeight.SemiBold),
+            Text(localizedCopy(MonitorLookSplitCopy.CENTER), style = LiveType.ui(11f, FontWeight.SemiBold),
                 color = if (centered) LiveDesign.muted else LiveDesign.accent,
                 modifier = Modifier.clip(RoundedCornerShape(50))
                     .chromeClickable(enabled = !centered) {
@@ -719,7 +720,7 @@ private fun LUTSplitDividerBar(boundary: Double, vertical: Boolean, onChange: (D
                 contentDescription = MonitorLookSplitCopy.DIVIDER
                 stateDescription = com.opencapture.opencine.media.MonitorSplitComparison.spokenValue(boundary, vertical)
             }) { onChange(it.toDouble()) }
-        Text(MonitorLookSplitCopy.DIVIDER_HELP, style = LiveType.ui(10f, FontWeight.Normal), color = LiveDesign.muted)
+        Text(localizedCopy(MonitorLookSplitCopy.DIVIDER_HELP), style = LiveType.ui(10f, FontWeight.Normal), color = LiveDesign.muted)
     }
 }
 
@@ -749,7 +750,7 @@ private fun LutSegmentedButtons(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    item,
+                    localizedCopy(item),
                     style = LiveType.ui(13f, FontWeight.SemiBold),
                     color = if (on) Color(0xFF08191F) else LiveDesign.muted,
                     maxLines = 1,

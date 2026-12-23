@@ -41,7 +41,7 @@ fun MonitorMediaNavigation(
                     .semantics { testTag = "monitor.media.category.${category.id}" },
             ) {
                 Text(
-                    category.title,
+                    localizedCopy(category.title),
                     color = if (selected) MonitorPalette.accent else MonitorPalette.muted,
                     style = MonitorTypography.text(12.5f, FontWeight.SemiBold),
                     maxLines = 1,

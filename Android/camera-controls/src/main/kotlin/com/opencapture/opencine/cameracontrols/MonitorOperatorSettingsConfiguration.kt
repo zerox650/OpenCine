@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
@@ -509,9 +510,9 @@ internal fun SettingsAccount(source: MonitorSettingsAccountSource) {
         busyLabel = source.busyTitle.takeIf { operation.busy },
         errorMessage = source.failure ?: operation.failure, pillActions = true)
     if (operation.confirmationPresented) AlertDialog(onDismissRequest = model::cancelConfirmation,
-        title = { Text(source.consentTitle) }, text = { Text(source.consentMessage) },
-        confirmButton = { TextButton(onClick = model::confirmSignIn) { Text(source.consentAction) } },
-        dismissButton = { TextButton(onClick = model::cancelConfirmation) { Text(source.cancelTitle) } })
+        title = { Text(localizedCopy(source.consentTitle)) }, text = { Text(localizedCopy(source.consentMessage)) },
+        confirmButton = { TextButton(onClick = model::confirmSignIn) { Text(localizedCopy(source.consentAction)) } },
+        dismissButton = { TextButton(onClick = model::cancelConfirmation) { Text(localizedCopy(source.cancelTitle)) } })
 }
 
 @Composable
@@ -602,7 +603,7 @@ private fun SettingsFeedSharing(source: MonitorSettingsSharingSource, feedback: 
         if (source.sharing != null && setSharing != null) MonitorSettingsSwitchInlineRow(source.sharingTitle,
             source.sharing, source.sharingHelp, showTopDivider = false) { setSharing(!source.sharing); feedback() }
         else SettingsReadout(MonitorSettingsReadoutSource(source.sharingTitle, source.sharingHelp, source.unavailable), true)
-        source.failure?.let { Text(it, color = MonitorPalette.recording) }
+        source.failure?.let { Text(localizedCopy(it), color = MonitorPalette.recording) }
         source.watcherCount?.let { SettingsReadout(it) }
         SettingsChoice(source.priority)
         MonitorSettingsInlineRow(source.passcodeTitle, source.passcodeHelp) {
@@ -614,7 +615,7 @@ private fun SettingsFeedSharing(source: MonitorSettingsSharingSource, feedback: 
                     MonitorWatcherPasscodeRule.entry(value).passcode?.let(source.setPasscode)
                 }
                 if (MonitorWatcherPasscodeRule.entry(draft) == MonitorWatcherPasscodeRule.Entry.TooShort) {
-                    Text(MonitorWatcherPasscodeRule.TOO_SHORT_HINT, color = LiveDesign.muted, fontSize = 11.sp,
+                    Text(localizedCopy(MonitorWatcherPasscodeRule.TOO_SHORT_HINT), color = LiveDesign.muted, fontSize = 11.sp,
                         textAlign = TextAlign.End, modifier = Modifier.width(160.dp))
                 }
             }

@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -174,7 +175,7 @@ fun MonitorSettingsValueSlider(
             modifier = Modifier.weight(1f),
         )
         Text(
-            label,
+            localizedCopy(label),
             style = tuningTextStyle(12f, FontWeight.Medium, mono = true),
             color = MonitorPalette.text,
             textAlign = TextAlign.End,
@@ -271,7 +272,7 @@ fun MonitorSettingsCrushClipSegmented(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    compact,
+                    localizedCopy(compact),
                     style = tuningTextStyle(12f, if (active) FontWeight.SemiBold else FontWeight.Medium),
                     color = if (active) { if (accentSelection) Color(0xFF08191F) else MonitorPalette.text } else MonitorPalette.muted,
                     maxLines = 1,

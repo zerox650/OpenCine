@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -234,12 +235,12 @@ private fun PackGateway(copy: MonitorLutPackCopy, readiness: MonitorLutPackReadi
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 36.dp),
         verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         if (blocked || switching) {
-            Text(copy.blockedTitle, style = LiveType.ui(20f, FontWeight.Bold), color = LiveDesign.text, textAlign = TextAlign.Center)
+            Text(localizedCopy(copy.blockedTitle), style = LiveType.ui(20f, FontWeight.Bold), color = LiveDesign.text, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
             if (switching) {
                 CircularProgressIndicator(color = LiveDesign.accent, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.height(12.dp))
-                Text(copy.switching, style = LiveType.ui(14f, FontWeight.SemiBold), color = LiveDesign.text,
+                Text(localizedCopy(copy.switching), style = LiveType.ui(14f, FontWeight.SemiBold), color = LiveDesign.text,
                     textAlign = TextAlign.Center)
             } else {
                 Text(hopError ?: readiness.message, style = LiveType.ui(14f), color = LiveDesign.muted,
@@ -258,9 +259,9 @@ private fun PackGateway(copy: MonitorLutPackCopy, readiness: MonitorLutPackReadi
             MonitorCameraAction(dismiss, primary = false, enabled = true, contentDescription = dismiss,
                 onClick = onClose, modifier = Modifier.fillMaxWidth())
         } else {
-            Text(copy.intro, style = LiveType.ui(15f, FontWeight.Medium), color = LiveDesign.text, textAlign = TextAlign.Center)
+            Text(localizedCopy(copy.intro), style = LiveType.ui(15f, FontWeight.Medium), color = LiveDesign.text, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
-            Text(copy.introDetail, style = LiveType.ui(13f), color = LiveDesign.muted, textAlign = TextAlign.Center)
+            Text(localizedCopy(copy.introDetail), style = LiveType.ui(13f), color = LiveDesign.muted, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
             MonitorCameraAction(copy.continueLabel, primary = true, enabled = true,
                 contentDescription = copy.continueLabel, onClick = onContinue, modifier = Modifier.fillMaxWidth())
@@ -280,10 +281,10 @@ private fun PackStatusPage(title: String, body: String?, progress: Float?, prima
             CircularProgressIndicator(color = LiveDesign.accent, modifier = Modifier.size(36.dp))
             Spacer(Modifier.height(16.dp))
         }
-        Text(title, style = LiveType.ui(18f, FontWeight.Bold), color = LiveDesign.text, textAlign = TextAlign.Center)
+        Text(localizedCopy(title), style = LiveType.ui(18f, FontWeight.Bold), color = LiveDesign.text, textAlign = TextAlign.Center)
         body?.let {
             Spacer(Modifier.height(10.dp))
-            Text(it, style = LiveType.ui(13f), color = LiveDesign.muted, textAlign = TextAlign.Center)
+            Text(localizedCopy(it), style = LiveType.ui(13f), color = LiveDesign.muted, textAlign = TextAlign.Center)
         }
         progress?.let {
             Spacer(Modifier.height(16.dp))

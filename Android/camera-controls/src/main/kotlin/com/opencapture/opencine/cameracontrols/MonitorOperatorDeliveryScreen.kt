@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -385,7 +386,7 @@ fun MonitorOperatorDeliveryChrome(
             else MonitorMediaDeliveryProgress(facts.value, delivery::cancel, placement, { delivery.setExpanded(true) }, icon)
         }
         state.toast?.let { message ->
-            Text(message, style = MonitorTypography.text(13f, FontWeight.Medium), color = MonitorPalette.text,
+            Text(localizedCopy(message), style = MonitorTypography.text(13f, FontWeight.Medium), color = MonitorPalette.text,
                 modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 28.dp)
                     .clip(MediaCapsuleShape).background(MonitorPalette.surface, MediaCapsuleShape)
                     .border(1.dp, Color.White.copy(alpha = .10f), MediaCapsuleShape)

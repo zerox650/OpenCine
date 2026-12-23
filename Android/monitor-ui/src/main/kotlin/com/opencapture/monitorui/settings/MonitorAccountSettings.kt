@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.size
@@ -38,6 +39,6 @@ public fun MonitorAccountSettings(
                 } else MonitorSettingsValueText(statusLabel ?: stringResource(R.string.monitor_connected))
             }
         }
-        errorMessage?.let { Text(it, color = MonitorPalette.accent) }
+        errorMessage?.let { Text(localizedCopy(it), color = MonitorPalette.accent) }
     }
 }

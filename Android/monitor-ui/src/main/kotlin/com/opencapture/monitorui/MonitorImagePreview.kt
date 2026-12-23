@@ -35,6 +35,6 @@ fun MonitorImagePreview(image: ImageBitmap?, description: String, modifier: Modi
             }
             Image(image, null, imageModifier, contentScale = if (ratio == null) ContentScale.Fit else ContentScale.FillBounds)
         }
-        else Text(waitingLabel, style = MonitorTypography.text(10f), color = MonitorPalette.muted)
+        else Text(localizedCopy(waitingLabel), style = MonitorTypography.text(10f), color = MonitorPalette.muted)
     }
 }

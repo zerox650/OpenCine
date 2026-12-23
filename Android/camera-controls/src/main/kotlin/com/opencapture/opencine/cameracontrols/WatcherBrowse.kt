@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
@@ -75,14 +76,14 @@ public fun WatcherBrowse(
             Text(stringResource(R.string.controls_watch_a_feed), style = MonitorTypography.text(22f, FontWeight.Bold), color = MonitorPalette.text)
             TextButton(onClick = host::stopWatching) { Text(stringResource(R.string.controls_close)) }
         }
-        Text(networkInstructions, style = MonitorTypography.text(13f), color = MonitorPalette.muted)
+        Text(localizedCopy(networkInstructions), style = MonitorTypography.text(13f), color = MonitorPalette.muted)
         Text(stringResource(R.string.controls_already_joined_choose_the_shared_feed),
             style = MonitorTypography.text(13f), color = MonitorPalette.muted)
         Button(onClick = host::startWatcherBrowse) { Text(stringResource(R.string.controls_find_shared_feeds)) }
         when (val status = host.watcherJoinStatus) {
             WatcherJoinStatus.NeedsPasscode -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.controls_this_feed_needs_a_passcode), style = MonitorTypography.text(14f, FontWeight.Medium), color = MonitorPalette.text)
-                host.watcherPasscodeError?.let { Text(it, color = MonitorPalette.recording) }
+                host.watcherPasscodeError?.let { Text(localizedCopy(it), color = MonitorPalette.recording) }
                 OutlinedTextField(value = passcode, onValueChange = { passcode = it },
                     label = { Text(stringResource(R.string.controls_passcode)) }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
@@ -90,7 +91,7 @@ public fun WatcherBrowse(
                     keyboardActions = KeyboardActions(onGo = { join() }))
                 Button(onClick = join, enabled = MonitorWatcherPasscodeRule.answer(passcode) != null) { Text(stringResource(R.string.controls_join)) }
             }
-            is WatcherJoinStatus.Failed -> Text(status.message, color = MonitorPalette.recording)
+            is WatcherJoinStatus.Failed -> Text(localizedCopy(status.message), color = MonitorPalette.recording)
             is WatcherJoinStatus.Reconnecting -> Text(stringResource(R.string.controls_reconnecting_x_of_x, status.attempt, status.maximum), color = MonitorPalette.muted)
             WatcherJoinStatus.Connecting -> Text(stringResource(R.string.controls_joining), color = MonitorPalette.muted)
             else -> Unit
@@ -100,9 +101,9 @@ public fun WatcherBrowse(
         } else {
             host.watcherFeeds.forEach { feed ->
                 Column(Modifier.fillMaxWidth().clickable { host.joinWatcherFeed(feed.id) }.padding(vertical = 10.dp)) {
-                    Text(feed.name, style = MonitorTypography.text(16f, FontWeight.SemiBold), color = MonitorPalette.text)
+                    Text(localizedCopy(feed.name), style = MonitorTypography.text(16f, FontWeight.SemiBold), color = MonitorPalette.text)
                     feed.cameraName?.takeIf { it.isNotEmpty() }?.let {
-                        Text(it, style = MonitorTypography.text(12f), color = MonitorPalette.muted)
+                        Text(localizedCopy(it), style = MonitorTypography.text(12f), color = MonitorPalette.muted)
                     }
                 }
             }

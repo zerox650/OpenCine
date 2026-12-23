@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -67,8 +68,7 @@ internal fun GyroPrimaryButton(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = text,
+            Text(text = localizedCopy(text),
                 color = if (enabled) gyroOnAccent() else gyroOnAccent().copy(alpha = 0.7f),
                 style = MonitorTypography.text(17f, FontWeight.SemiBold),
             )
@@ -98,8 +98,7 @@ internal fun GyroSecondaryButton(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = text,
+            Text(text = localizedCopy(text),
                 color = color,
                 style = MonitorTypography.text(16f, FontWeight.Medium),
             )
@@ -128,8 +127,7 @@ internal fun GyroLinkButton(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = text,
+            Text(text = localizedCopy(text),
                 color = MonitorPalette.accent,
                 style = MonitorTypography.text(16f, FontWeight.Medium),
             )

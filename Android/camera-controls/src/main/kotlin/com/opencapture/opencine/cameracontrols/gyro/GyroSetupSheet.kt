@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -112,23 +113,20 @@ private fun StabilizationSheet(
                         horizontalAlignment = horizontal,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(
-                            text = GyroCopy.ibisTitle,
+                        Text(text = localizedCopy(GyroCopy.ibisTitle),
                             modifier = Modifier.fillMaxWidth().semantics { heading() },
                             color = MonitorPalette.text,
                             textAlign = textAlign,
                             style = MonitorTypography.text(22f, FontWeight.SemiBold),
                         )
-                        Text(
-                            text = GyroCopy.ibisReason,
+                        Text(text = localizedCopy(GyroCopy.ibisReason),
                             modifier = Modifier.fillMaxWidth(),
                             color = GyroPalette.body,
                             textAlign = textAlign,
                             style = MonitorTypography.text(15f),
                         )
                         if (lensHasVRSwitch == true) {
-                            Text(
-                                text = GyroCopy.ibisLens,
+                            Text(text = localizedCopy(GyroCopy.ibisLens),
                                 modifier = Modifier.fillMaxWidth().testTag("gyro.setup.lens"),
                                 color = GyroPalette.body,
                                 textAlign = textAlign,

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import com.opencapture.monitorui.MonitorZoomClearance
 import androidx.compose.animation.core.animateFloatAsState
@@ -341,7 +342,7 @@ private fun OperatorWaitingPicture(frame: MonitorRect, control: MonitorControlMo
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             CircularProgressIndicator(color = LiveDesign.text.copy(alpha = .72f))
             Text(stringResource(R.string.controls_waiting_for_live_view), color = LiveDesign.text.copy(alpha = .72f), style = LiveType.mono(15f, FontWeight.SemiBold))
-            if (hint) Text(LocalVPNFilter.LIVE_HINT, color = LiveDesign.muted, style = LiveType.ui(12f),
+            if (hint) Text(localizedCopy(LocalVPNFilter.LIVE_HINT), color = LiveDesign.muted, style = LiveType.ui(12f),
                 textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp))
         }
     }
@@ -355,9 +356,9 @@ private fun OperatorPictureNotice(frame: MonitorRect, notice: MonitorOperatorPic
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.padding(horizontal = 28.dp)) {
             if (notice.progress) CircularProgressIndicator(color = LiveDesign.text.copy(alpha = .72f))
-            Text(notice.title, color = LiveDesign.text.copy(alpha = .72f), style = LiveType.mono(15f, FontWeight.SemiBold),
+            Text(localizedCopy(notice.title), color = LiveDesign.text.copy(alpha = .72f), style = LiveType.mono(15f, FontWeight.SemiBold),
                 textAlign = TextAlign.Center)
-            notice.detail?.let { Text(it, color = LiveDesign.muted, style = LiveType.ui(12f), textAlign = TextAlign.Center) }
+            notice.detail?.let { Text(localizedCopy(it), color = LiveDesign.muted, style = LiveType.ui(12f), textAlign = TextAlign.Center) }
         }
     }
 }
@@ -373,7 +374,7 @@ private fun BoxScope.OperatorToast(note: String?, layout: LiveMonitorLayout, sta
     val density = LocalDensity.current
     val tint = noteTint(NoticeSeverity.of(note))
     val shape = RoundedCornerShape(50)
-    Text(note, color = LiveDesign.text.copy(alpha = .92f), style = LiveType.ui(12f, FontWeight.SemiBold),
+    Text(localizedCopy(note), color = LiveDesign.text.copy(alpha = .92f), style = LiveType.ui(12f, FontWeight.SemiBold),
         modifier = Modifier.align(Alignment.TopCenter).onSizeChanged { height = it.height }
             .offset { IntOffset(0, with(density) { parked.dp.roundToPx() } - height / 2) }
             .clip(shape).monitorMaterial(MonitorMaterial.Compact, shape)

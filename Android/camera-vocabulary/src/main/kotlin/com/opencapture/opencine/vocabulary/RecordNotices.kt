@@ -52,10 +52,15 @@ public enum class RecordBlock(
 
     /**
      * False for a short-lived state (the last take still writing, a busy camera, a take already
-     * running): it dims the record control but is not announced when it appears.
+     * running) or for [PHOTO_MODE] (the body's lever is already showing photo chrome, so a red
+     * "not recording" banner on connect is a false alarm): it dims the record control and still
+     * names a refused Record command, but is not announced when it appears.
      */
     public val isAnnounced: Boolean
-        get() = this != STILL_WRITING && this != ALREADY_RECORDING && this != CAMERA_BUSY
+        get() = this != STILL_WRITING &&
+            this != ALREADY_RECORDING &&
+            this != CAMERA_BUSY &&
+            this != PHOTO_MODE
 
     public companion object {
         public const val NOTICE_PREFIX: String = "Not recording: "

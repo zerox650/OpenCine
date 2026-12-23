@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.app.Activity
 import android.content.Context
@@ -47,7 +48,7 @@ public sealed interface MonitorLegalDocument {
     public companion object {
         /** Shown, never an empty page, when a bundled legal file is missing from the build. */
         public const val UNAVAILABLE_TEXT: String =
-            "This build does not include this document. It is in the project's source repository."
+            "此版本未包含该文档，请查看项目源代码仓库。"
 
         /** The bundled files joined in order, or the unavailable page when any is missing or blank. */
         public fun bundledText(parts: List<String?>): Text {
@@ -134,13 +135,13 @@ public fun MonitorLegalDocumentScreen(documents: MonitorLegalDocuments, page: Mo
         .testTag("legal.document.${page.name.lowercase()}")) {
         Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp)) {
             Column(Modifier.padding(start = 45.dp)) {
-                Text(documents.wordmark, style = LiveType.ui(9.5f, FontWeight.Bold).copy(letterSpacing = 0.8.sp),
+                Text(localizedCopy(documents.wordmark), style = LiveType.ui(9.5f, FontWeight.Bold).copy(letterSpacing = 0.8.sp),
                     color = LiveDesign.accent)
-                Text(page.title, style = LiveType.ui(24f, FontWeight.SemiBold), color = LiveDesign.text)
+                Text(localizedCopy(page.title), style = LiveType.ui(24f, FontWeight.SemiBold), color = LiveDesign.text)
             }
             Spacer(Modifier.height(12.dp))
             val scroll = rememberScrollState()
-            Text(document.body, style = LiveType.ui(14f).copy(lineHeight = 19.sp), color = LiveDesign.text,
+            Text(localizedCopy(document.body), style = LiveType.ui(14f).copy(lineHeight = 19.sp), color = LiveDesign.text,
                 modifier = Modifier.fillMaxWidth().weight(1f).monitorScrollFade(scroll).verticalScroll(scroll)
                     .background(LiveDesign.surface, shape).border(1.dp, LiveDesign.hairline, shape).padding(16.dp))
         }

@@ -169,7 +169,7 @@ private fun TelemetryGauge(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (icon != null) MonitorIcon(icon, contentDescription = null, tint = MonitorPalette.text, modifier = Modifier.size(metrics.iconSize.dp))
             if (value != null) {
-                Text(value, color = tint, style = MonitorTypography.readout(metrics.fontSize, FontWeight.Bold), maxLines = 1)
+                Text(localizedCopy(value), color = tint, style = MonitorTypography.readout(metrics.fontSize, FontWeight.Bold), maxLines = 1)
             } else {
                 if (filled != null) MonitorGaugeBars(filled, barCount, tint, metrics.barHeight)
                 else MonitorGaugeBars(fraction, barCount, tint, metrics.barHeight)
@@ -235,7 +235,7 @@ internal fun monitorGaugeReadoutWidth(filled: Int, count: Int, minimum: Float, i
 @Composable
 private fun MonitorGaugeStepText(filled: Int, count: Int, tint: Color) {
     MonitorScaleToFit(minScale = 0.5f) {
-        Text("$filled/$count", color = tint, style = MonitorTypography.readout(10f, FontWeight.Bold),
+        Text(localizedCopy("$filled/$count"), color = tint, style = MonitorTypography.readout(10f, FontWeight.Bold),
             maxLines = 1, softWrap = false, modifier = Modifier.semantics { contentDescription = "$filled of $count bars" })
     }
 }

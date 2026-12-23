@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import android.graphics.Color as AndroidColor
 import android.os.Build
@@ -301,7 +302,7 @@ public fun MonitorLaunchSplash(brand: MonitorLaunchBrand, state: MonitorLaunchSp
             val mark: @Composable () -> Unit = {
                 Image(painterResource(brand.logo), contentDescription = brand.wordmark, contentScale = brand.logoScale,
                     modifier = Modifier.size(logoSize).clip(RoundedCornerShape(logoSize * 0.22f)))
-                Text(brand.wordmark, color = brand.ink, fontSize = wordmarkSize, fontWeight = FontWeight.Bold,
+                Text(localizedCopy(brand.wordmark), color = brand.ink, fontSize = wordmarkSize, fontWeight = FontWeight.Bold,
                     fontFamily = brand.wordmarkFont)
             }
             if (landscape) {

@@ -96,7 +96,7 @@ private fun PresetRamp(controls: MonitorZoomPresetControls, onTap: () -> Unit) {
         contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.monitor_ramp), color = MonitorPalette.secondary, style = MonitorTypography.text(8f, FontWeight.SemiBold))
-            Text(current, color = MonitorPalette.text, style = MonitorTypography.readout(11f, FontWeight.Bold), maxLines = 1)
+            Text(localizedCopy(current), color = MonitorPalette.text, style = MonitorTypography.readout(11f, FontWeight.Bold), maxLines = 1)
         }
     }
 }

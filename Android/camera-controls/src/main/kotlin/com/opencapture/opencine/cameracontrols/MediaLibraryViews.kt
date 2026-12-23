@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -137,7 +138,7 @@ fun MediaCategoryTab(tab: MediaLibraryTab, active: Boolean, fill: Boolean = fals
         Row(Modifier.then(if (fill) Modifier.fillMaxWidth() else Modifier),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // iOS category tabs carry no glyph.
-            Text(label, color = if (active) LiveDesign.accent else LiveDesign.muted,
+            Text(localizedCopy(label), color = if (active) LiveDesign.accent else LiveDesign.muted,
                 style = LiveType.ui(12f, if (active) FontWeight.SemiBold else FontWeight.Medium))
         }
     }
@@ -239,7 +240,7 @@ fun MediaEmptyState(listing: Boolean, subtitle: String, title: String? = null, r
             modifier = Modifier.padding(top = 12.dp),
         )
         Text(
-            subtitle,
+            localizedCopy(subtitle),
             color = LiveDesign.faint,
             style = LiveType.ui(12f),
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),

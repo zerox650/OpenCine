@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -834,7 +835,7 @@ private fun AudioBody(status: CameraStatus, enabled: Boolean, selectedMode: Int,
             CaptureAudioCommitResult.REFUSED -> "Audio control refused"
         }
     }
-    refusal?.let { Text(it, color = LiveDesign.faint) }
+    refusal?.let { Text(localizedCopy(it), color = LiveDesign.faint) }
 }
 
 internal fun initialSelectedMode(

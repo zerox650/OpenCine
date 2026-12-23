@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -195,7 +196,7 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         CircularProgressIndicator(Modifier.size(20.dp), color = MonitorPalette.text, strokeWidth = 2.dp)
-                        Text(coordinator.networkRestore.closingProgress, color = MonitorPalette.text, style = MonitorTypography.text(15f))
+                        Text(localizedCopy(coordinator.networkRestore.closingProgress), color = MonitorPalette.text, style = MonitorTypography.text(15f))
                     }
                 }
             }
@@ -230,7 +231,7 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewScreen(
         AlertDialog(
             onDismissRequest = { coordinator.error = null },
             title = { Text(stringResource(R.string.appkit_multiview)) },
-            text = { Text(message) },
+            text = { Text(localizedCopy(message)) },
             confirmButton = { TextButton(onClick = { coordinator.error = null }) { Text(stringResource(R.string.appkit_ok)) } },
             dismissButton = if (coordinator.hasPendingCleanup) {
                 {
@@ -247,12 +248,12 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewScreen(
     if (showLeave) {
         AlertDialog(
             onDismissRequest = { showLeave = false },
-            text = { Text(coordinator.networkRestore.closeQuestion) },
+            text = { Text(localizedCopy(coordinator.networkRestore.closeQuestion)) },
             confirmButton = {
                 TextButton(onClick = {
                     showLeave = false
                     closeStage()
-                }) { Text(MultiviewNetworkRestore.CLOSE_ACTION) }
+                }) { Text(localizedCopy(MultiviewNetworkRestore.CLOSE_ACTION)) }
             },
             dismissButton = { TextButton(onClick = { showLeave = false }) { Text(stringResource(R.string.appkit_cancel)) } },
         )

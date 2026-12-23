@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,7 +61,7 @@ public fun MonitorLanguageSettings(
             }
         }
         if (!help.isNullOrEmpty()) {
-            Text(help, Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            Text(localizedCopy(help), Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 style = MonitorTypography.text(10f, FontWeight.Normal), color = MonitorPalette.muted)
         }
     }

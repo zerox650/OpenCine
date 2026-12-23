@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -216,7 +217,7 @@ private fun MonitorOperatorSettingsRows(
 @Composable
 private fun VoiceSettings(preferences: MonitorVoicePreferences, feedback: () -> Unit) {
     MonitorSettingsRowCard(MonitorVoiceCopy.TITLE) {
-        Text(MonitorVoiceCopy.INTRO, style = MonitorTypography.text(12f), color = MonitorPalette.muted)
+        Text(localizedCopy(MonitorVoiceCopy.INTRO), style = MonitorTypography.text(12f), color = MonitorPalette.muted)
         MonitorVoiceAction.entries.forEach { action ->
             val (title, help) = when (action) {
                 MonitorVoiceAction.START -> MonitorVoiceCopy.START_TITLE to MonitorVoiceCopy.START_HELP

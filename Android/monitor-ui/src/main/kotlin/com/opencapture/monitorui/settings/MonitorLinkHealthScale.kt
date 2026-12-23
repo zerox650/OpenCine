@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -61,9 +62,9 @@ fun MonitorLinkHealthScale(title: String, caption: String, score: Int) {
             .padding(13.dp),
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Text(title, style = linkHealthText(13f, FontWeight.SemiBold), color = MonitorPalette.text)
+        Text(localizedCopy(title), style = linkHealthText(13f, FontWeight.SemiBold), color = MonitorPalette.text)
         Text(
-            caption,
+            localizedCopy(caption),
             style = linkHealthText(11.5f, FontWeight.Medium, mono = true),
             color = MonitorPalette.muted,
         )
@@ -72,7 +73,7 @@ fun MonitorLinkHealthScale(title: String, caption: String, score: Int) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     if (slot == bandSlot) {
                         Text(
-                            bandLabel,
+                            localizedCopy(bandLabel),
                             style = linkHealthText(9.5f, FontWeight.Bold, mono = true),
                             color = bandColor,
                             letterSpacing = 0.5.sp,
@@ -130,8 +131,8 @@ private fun DashLegend(
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(name, style = linkHealthText(10f, FontWeight.SemiBold), color = MonitorPalette.muted)
+        Text(localizedCopy(name), style = linkHealthText(10f, FontWeight.SemiBold), color = MonitorPalette.muted)
         Spacer(Modifier.size(4.dp))
-        Text(sub, style = linkHealthText(9f, FontWeight.Normal, mono = true), color = MonitorPalette.faint)
+        Text(localizedCopy(sub), style = linkHealthText(9f, FontWeight.Normal, mono = true), color = MonitorPalette.faint)
     }
 }

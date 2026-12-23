@@ -178,7 +178,7 @@ fun MonitorInspector(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            title,
+                            localizedCopy(title),
                             modifier = Modifier.weight(1f),
                             style = MonitorTypography.text(14f, FontWeight.SemiBold),
                             maxLines = 1,

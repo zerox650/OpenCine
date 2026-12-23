@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -243,8 +244,7 @@ private fun LogsTopBar(
         Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = GyroCopy.logsTitle,
+        Text(text = localizedCopy(GyroCopy.logsTitle),
             modifier = Modifier.weight(1f).semantics { heading() },
             color = MonitorPalette.text,
             style = MonitorTypography.text(20f, FontWeight.SemiBold),
@@ -296,8 +296,7 @@ private fun LogsBackBar(onBack: () -> Unit) {
                 modifier = Modifier.size(18.dp),
                 tint = MonitorPalette.accent,
             )
-            Text(
-                text = GyroCopy.logsTitle,
+            Text(text = localizedCopy(GyroCopy.logsTitle),
                 color = MonitorPalette.accent,
                 style = MonitorTypography.text(16f, FontWeight.Medium),
             )
@@ -325,8 +324,7 @@ private fun LogsTip(onDismiss: () -> Unit) {
             modifier = Modifier.size(16.dp),
             tint = GyroPalette.overline,
         )
-        Text(
-            text = GyroCopy.tip,
+        Text(text = localizedCopy(GyroCopy.tip),
             modifier = Modifier.weight(1f),
             color = GyroPalette.body,
             style = MonitorTypography.text(12f),
@@ -464,14 +462,12 @@ private fun SwipeableLogRow(
                     Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text(
-                        text = logStartTime(entry.startDateMillis),
+                    Text(text = localizedCopy(logStartTime(entry.startDateMillis)),
                         modifier = Modifier.clearAndSetSemantics {},
                         color = MonitorPalette.text,
                         style = MonitorTypography.text(14f, FontWeight.SemiBold),
                     )
-                    Text(
-                        text = rowSubtitle(entry),
+                    Text(text = localizedCopy(rowSubtitle(entry)),
                         modifier = Modifier.clearAndSetSemantics {},
                         color = GyroPalette.body,
                         style = MonitorTypography.text(12f),
@@ -521,8 +517,7 @@ private fun StatusBadge(status: GyroTakeStatus) {
         GyroTakeStatus.Recording -> MonitorPalette.recording
         else -> MonitorLinkHealth.watch
     }
-    Text(
-        text = GyroCopy.status(status),
+    Text(text = localizedCopy(GyroCopy.status(status)),
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(ink.copy(alpha = 0.16f))
@@ -607,16 +602,14 @@ private fun DeleteConfirmation(onDelete: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                text = GyroCopy.deleteTitle,
+            Text(text = localizedCopy(GyroCopy.deleteTitle),
                 color = MonitorPalette.text,
                 style = MonitorTypography.text(18f, FontWeight.SemiBold),
             )
         },
         confirmButton = {
             TextButton(onClick = onDelete) {
-                Text(
-                    text = GyroCopy.delete,
+                Text(text = localizedCopy(GyroCopy.delete),
                     color = MonitorPalette.recording,
                     style = MonitorTypography.text(16f, FontWeight.SemiBold),
                 )
@@ -624,8 +617,7 @@ private fun DeleteConfirmation(onDelete: () -> Unit, onDismiss: () -> Unit) {
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(
-                    text = GyroCopy.cancel,
+                Text(text = localizedCopy(GyroCopy.cancel),
                     color = MonitorPalette.accent,
                     style = MonitorTypography.text(16f),
                 )

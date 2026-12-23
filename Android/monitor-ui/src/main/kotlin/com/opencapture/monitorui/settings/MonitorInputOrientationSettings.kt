@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,7 @@ fun MonitorInputOrientationSettings(
                 isOn = remoteShutter, showTopDivider = false, testTag = REMOTE_SHUTTER_TAG) {
                 feedback(); onRemoteShutter(!remoteShutter)
             }
-            if (remoteCaption != null) Text(remoteCaption, style = MonitorTypography.text(10.5f),
+            if (remoteCaption != null) Text(localizedCopy(remoteCaption), style = MonitorTypography.text(10.5f),
                 color = MonitorPalette.muted, modifier = Modifier.padding(bottom = 6.dp))
         }
         if (autoRotateFeed != null && onAutoRotateFeed != null) {

@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.wrist
+import com.opencapture.monitorui.localizedCopy
 
 import com.opencapture.opencine.media.BatteryReading
 import com.opencapture.opencine.media.BatteryFraction
@@ -99,8 +100,7 @@ public fun MonitorWristScreen(
                 Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(
-                text = presentation.timecodeLabel(copy),
+            Text(text = localizedCopy(presentation.timecodeLabel(copy)),
                 modifier =
                     Modifier.fillMaxWidth()
                         .padding(horizontal = layout.timecodeHorizontalPaddingDp.dp),
@@ -122,8 +122,7 @@ public fun MonitorWristScreen(
                         .padding(bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = storage,
+                Text(text = localizedCopy(storage),
                     modifier = Modifier.weight(1f),
                     color = Color(0xFFC3C5C8),
                     fontSize = monitorWristSingleLineFontSize(storage, sideSlotWidth).sp,
@@ -167,8 +166,7 @@ private fun MonitorWristFeed(presentation: MonitorWristPresentation, copy: Monit
         if (presentation.hasPicture) picture(Modifier.fillMaxSize())
         val placeholder = presentation.placeholder(copy)
         if (placeholder != null) {
-            Text(
-                text = placeholder,
+            Text(text = localizedCopy(placeholder),
                 color = Color.White,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
@@ -180,8 +178,7 @@ private fun MonitorWristFeed(presentation: MonitorWristPresentation, copy: Monit
             )
         }
         presentation.commandMessage?.let { message ->
-            Text(
-                text = message,
+            Text(text = localizedCopy(message),
                 modifier =
                     Modifier.align(Alignment.BottomCenter)
                         .padding(horizontal = 8.dp, vertical = 3.dp)
@@ -269,7 +266,7 @@ private fun MonitorWristBatteryReadout(reading: BatteryReading?, exhausted: Bool
                     else -> Color(0xFFC3C5C8)
                 }
                 if (reading.of > 10) {
-                    Text("${reading.filled}/${reading.of}", color = tint, fontSize = 11.sp,
+                    Text(localizedCopy("${reading.filled}/${reading.of}"), color = tint, fontSize = 11.sp,
                         maxLines = 1, textAlign = TextAlign.End, modifier = Modifier.semantics {
                             contentDescription = "Camera battery ${reading.filled} of ${reading.of} bars"
                         })

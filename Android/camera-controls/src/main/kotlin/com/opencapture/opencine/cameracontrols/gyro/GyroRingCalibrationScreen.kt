@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import android.view.View
 import androidx.compose.foundation.background
@@ -302,8 +303,7 @@ private fun GyroDots(completedSteps: Int) {
 /** The one footer line: the hold hint, the retry line or the block reason. */
 @Composable
 private fun RingHint(text: String, landscape: Boolean) {
-    Text(
-        text = text,
+    Text(text = localizedCopy(text),
         modifier = Modifier.fillMaxWidth().testTag("gyro.hint"),
         color = GyroPalette.hint,
         textAlign = if (landscape) TextAlign.Start else TextAlign.Center,

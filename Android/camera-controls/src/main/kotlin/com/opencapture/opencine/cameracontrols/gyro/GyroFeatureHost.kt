@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols.gyro
+import com.opencapture.monitorui.localizedCopy
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -273,8 +274,7 @@ private fun BoxScope.GyroNoticeBanner(notice: GyroNotice?) {
             .testTag("gyro.notice")
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        Text(
-            text = GyroCopy.notice(notice),
+        Text(text = localizedCopy(GyroCopy.notice(notice)),
             modifier = Modifier.fillMaxWidth(),
             color = MonitorPalette.text,
             textAlign = TextAlign.Center,

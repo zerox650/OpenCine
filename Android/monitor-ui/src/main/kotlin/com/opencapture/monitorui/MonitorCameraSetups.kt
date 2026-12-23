@@ -136,7 +136,7 @@ internal fun MonitorSetupChips(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    setup.title,
+                    localizedCopy(setup.title),
                     color = if (setup.active) Color.White else MonitorPalette.muted,
                     style = MonitorTypography.text(11f, FontWeight.SemiBold),
                     maxLines = 1,
@@ -228,15 +228,15 @@ internal fun MonitorConnectFailureBanner(
     ) {
         MonitorIcon(MonitorIcon.TRIANGLE_ALERT, null, Modifier.size(20.dp), tint = warning)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(failure.title, color = MonitorPalette.text, style = MonitorTypography.text(13.5f, FontWeight.SemiBold))
-            Text(failure.message, color = MonitorPalette.secondary, style = MonitorTypography.text(11.5f))
+            Text(localizedCopy(failure.title), color = MonitorPalette.text, style = MonitorTypography.text(13.5f, FontWeight.SemiBold))
+            Text(localizedCopy(failure.message), color = MonitorPalette.secondary, style = MonitorTypography.text(11.5f))
             failure.link?.let { link ->
                 Box(
                     Modifier.heightIn(min = 44.dp)
                         .clickable(enabled = enabled && onAction != null, role = Role.Button) { onAction?.invoke(link.id) },
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    Text(link.title, color = MonitorPalette.accent, style = MonitorTypography.text(12f, FontWeight.SemiBold))
+                    Text(localizedCopy(link.title), color = MonitorPalette.accent, style = MonitorTypography.text(12f, FontWeight.SemiBold))
                 }
             }
         }

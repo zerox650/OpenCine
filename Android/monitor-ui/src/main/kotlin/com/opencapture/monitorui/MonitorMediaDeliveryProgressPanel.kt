@@ -64,7 +64,7 @@ fun MonitorMediaDeliveryProgressPanel(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.testTag("monitor.share.progress.filename")) {
                 Text(stringResource(R.string.monitor_file), style = MonitorTypography.text(10f, FontWeight.SemiBold), color = MonitorPalette.muted)
-                Text(filename, Modifier.weight(1f), style = MonitorTypography.readout(11f),
+                Text(localizedCopy(filename), Modifier.weight(1f), style = MonitorTypography.readout(11f),
                     color = MonitorPalette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -122,7 +122,7 @@ private fun ProgressStatus(
                 maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                 autoSize = TextAutoSize.StepBased(9.sp, 12.sp, .25f.sp))
             value.batch?.let {
-                Text(it, style = MonitorTypography.readout(10f, FontWeight.Medium), color = MonitorPalette.muted, maxLines = 1)
+                Text(localizedCopy(it), style = MonitorTypography.readout(10f, FontWeight.Medium), color = MonitorPalette.muted, maxLines = 1)
             }
         }
         if (showsInlineProgress && value.showsProgress) {

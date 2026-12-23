@@ -111,7 +111,7 @@ fun <T> MonitorCameraPage(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    brand,
+                    localizedCopy(brand),
                     color = MonitorPalette.accent,
                     style = MonitorTypography.text(8.5f, FontWeight.Bold).copy(letterSpacing = 1.7.sp),
                     maxLines = 1,
@@ -119,7 +119,7 @@ fun <T> MonitorCameraPage(
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        title,
+                        localizedCopy(title),
                         color = MonitorPalette.text,
                         style = MonitorTypography.text(
                             MonitorLayoutPolicy.cameraPageTitleSize(tablet),
@@ -153,7 +153,7 @@ fun <T> MonitorCameraPage(
                         horizontalArrangement = Arrangement.spacedBy(9.dp),
                     ) {
                         Text(
-                            section.title,
+                            localizedCopy(section.title),
                             color = MonitorPalette.faint,
                             style = MonitorTypography.text(8.5f, FontWeight.Bold)
                                 .copy(letterSpacing = 1.7.sp),
@@ -161,7 +161,7 @@ fun <T> MonitorCameraPage(
                         )
                         if (section.note.isNotEmpty()) {
                             Text(
-                                section.note,
+                                localizedCopy(section.note),
                                 color = MonitorPalette.faint,
                                 style = MonitorTypography.text(9f).copy(letterSpacing = 0.9.sp),
                                 maxLines = 1,
@@ -184,12 +184,12 @@ fun <T> MonitorCameraPage(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        emptyTitle,
+                        localizedCopy(emptyTitle),
                         color = MonitorPalette.text,
                         style = MonitorTypography.text(15f, FontWeight.SemiBold),
                     )
                     Text(
-                        emptyMessage,
+                        localizedCopy(emptyMessage),
                         color = MonitorPalette.muted,
                         style = MonitorTypography.text(12f),
                     )
@@ -261,14 +261,14 @@ fun MonitorCameraCard(
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Text(
-                    title,
+                    localizedCopy(title),
                     color = MonitorPalette.text,
                     style = MonitorTypography.text(14.5f, FontWeight.SemiBold),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    detail,
+                    localizedCopy(detail),
                     color = MonitorPalette.muted,
                     style = MonitorTypography.text(9.5f),
                     maxLines = 1,
@@ -277,7 +277,7 @@ fun MonitorCameraCard(
             }
             if (badge.isNotEmpty()) {
                 Text(
-                    badge,
+                    localizedCopy(badge),
                     color = if (primary) MonitorPalette.accent else MonitorPalette.muted,
                     style = MonitorTypography.text(8f, FontWeight.Bold).copy(letterSpacing = 1.1.sp),
                     maxLines = 1,
@@ -304,7 +304,7 @@ fun MonitorCameraCard(
         ) {
             if (busy && steps.isNotEmpty()) {
                 Text(
-                    MonitorConnectProgress.caption(steps),
+                    localizedCopy(MonitorConnectProgress.caption(steps)),
                     color = MonitorPalette.muted,
                     style = MonitorTypography.text(10.5f),
                     maxLines = 2,
@@ -327,7 +327,7 @@ fun MonitorCameraCard(
                         ),
                     )
                     Text(
-                        status,
+                        localizedCopy(status),
                         color = MonitorPalette.accent,
                         style = MonitorTypography.text(10f, FontWeight.SemiBold),
                         maxLines = 2,
@@ -336,7 +336,7 @@ fun MonitorCameraCard(
                 }
             } else {
                 Text(
-                    status,
+                    localizedCopy(status),
                     color = if (available) MonitorPalette.muted else MonitorPalette.faint,
                     style = MonitorTypography.text(9.5f),
                     maxLines = 2,
@@ -348,16 +348,16 @@ fun MonitorCameraCard(
             if (failure != null && !busy && onFailureAction != null) {
                 failure.actions.forEach { action ->
                     MonitorCameraAction(
-                        text = action.title,
+                        text = localizedCopy(action.title),
                         primary = action.primary,
                         enabled = enabled,
-                        contentDescription = "${action.title} ${title}",
+                        contentDescription = "${localizedCopy(action.title)} ${title}",
                         onClick = { onFailureAction(action.id) },
                     )
                 }
             } else {
                 MonitorCameraAction(
-                    text = if (busy) stringResource(R.string.monitor_cancel) else actionTitle,
+                    text = if (busy) stringResource(R.string.monitor_cancel) else localizedCopy(actionTitle),
                     primary = primary && !busy,
                     enabled = if (busy) onCancel != null else enabled,
                     contentDescription = if (busy) stringResource(R.string.monitor_cancel_connecting_to_x, title) else "$actionTitle $title",
@@ -383,7 +383,7 @@ private fun MonitorCameraPhoneStatus(status: CamerasPageStatus) {
             ),
         )
         Text(
-            status.text,
+            localizedCopy(status.text),
             color = if (status.attention) MonitorPalette.text else MonitorPalette.muted,
             style = MonitorTypography.text(11.5f),
             maxLines = 1,
@@ -455,7 +455,7 @@ fun MonitorCameraAction(
     ) {
         icon?.invoke(ink)
         Text(
-            text,
+            localizedCopy(text),
             color = ink,
             style = MonitorTypography.text(13f, FontWeight.SemiBold),
             maxLines = 1,

@@ -297,9 +297,9 @@ fun MonitorZoomRuler(initial: Double, maximum: Double, onChange: (Double) -> Uni
                     Column(Modifier.padding(top = 4.dp).clearAndSetSemantics { },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(readout, style = MonitorTypography.readout(fitted(readout, 17f, m.COLUMN_WIDTH, .62f),
+                        Text(localizedCopy(readout), style = MonitorTypography.readout(fitted(readout, 17f, m.COLUMN_WIDTH, .62f),
                             FontWeight.Bold), maxLines = 1, softWrap = false)
-                        if (words.isNotEmpty()) Text(words, color = ink, maxLines = 1, softWrap = false,
+                        if (words.isNotEmpty()) Text(localizedCopy(words), color = ink, maxLines = 1, softWrap = false,
                             style = MonitorTypography.text(fitted(words, 9f, m.COLUMN_WIDTH, .72f), FontWeight.SemiBold)
                                 .copy(letterSpacing = 1.sp))
                     }

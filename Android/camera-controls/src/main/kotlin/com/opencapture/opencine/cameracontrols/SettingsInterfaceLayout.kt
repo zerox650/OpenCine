@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -75,7 +76,7 @@ internal fun SettingsInterfaceLayout(model: MonitorInterfaceLayoutModel?, resetP
                 }
             }
             if (positionsReset) {
-                Text(Copy.POSITIONS_RESET, style = MonitorTypography.text(11f), color = MonitorPalette.muted,
+                Text(localizedCopy(Copy.POSITIONS_RESET), style = MonitorTypography.text(11f), color = MonitorPalette.muted,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("monitor.settings.interface.positionsReset"))
             }
         }

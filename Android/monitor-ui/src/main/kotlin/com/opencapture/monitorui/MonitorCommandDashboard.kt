@@ -383,7 +383,7 @@ private fun CommandRecordChip(hero: MonitorStatusPresentation) {
                 .background(if (recording) MonitorPalette.recording else MonitorDesign.faint, CircleShape),
         )
         Text(
-            hero.recordingLabel,
+            localizedCopy(hero.recordingLabel),
             style = commandStyle(11f, FontWeight.SemiBold).copy(letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp),
             color = if (recording) MonitorPalette.recording else MonitorPalette.muted,
             maxLines = 1,
@@ -431,7 +431,7 @@ private fun CommandStatusBlock(label: String, value: String, modifier: Modifier 
             maxLines = 1,
         )
         Text(
-            value,
+            localizedCopy(value),
             // iOS: 12 medium Sora tabular, shrinking to fit (`minimumScaleFactor(0.55)`).
             style = commandStyle(12f, FontWeight.Medium, mono = true),
             color = if (good) CommandGood else MonitorPalette.text,
@@ -668,7 +668,7 @@ private fun <K : Any, R : Any> CommandTile(
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             FitScale(maxWidth) {
                 Text(
-                    tile.value,
+                    localizedCopy(tile.value),
                     style = commandStyle(commandTileValueSize(tile.value), FontWeight.Medium, mono = true),
                     color = if (controlEnabled) MonitorPalette.text else MonitorPalette.muted,
                     maxLines = 1,
@@ -864,7 +864,7 @@ private fun <K : Any, R : Any> CommandSmallTile(
             overflow = TextOverflow.Clip,
         )
         Text(
-            cell.value,
+            localizedCopy(cell.value),
             style = commandStyle(15f, FontWeight.Medium, mono = true),
             color = valueColor,
             maxLines = 1,

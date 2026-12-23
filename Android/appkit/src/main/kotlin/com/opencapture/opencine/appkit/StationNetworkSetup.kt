@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import com.opencapture.opencine.core.RouteKind
@@ -510,7 +511,7 @@ public fun StationNetworkSetup(
                         MonitorIcon(MonitorIcon.WIFI, null, Modifier.size(19.dp), MonitorPalette.accent)
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(ssid, style = setupFont(16f, FontWeight.SemiBold))
+                        Text(localizedCopy(ssid), style = setupFont(16f, FontWeight.SemiBold))
                         Text(if (ssid == current) stringResource(R.string.appkit_this_phone_s_current_network) else stringResource(R.string.appkit_this_phone_joins_it_too),
                             color = MonitorPalette.muted, style = setupFont(11.5f))
                     }
@@ -604,7 +605,7 @@ public fun StationNetworkSetup(
                                     .setupClickable(!working) { hotspotTouched = true; hotspotName = phone }
                                     .padding(horizontal = 12.dp),
                                 contentAlignment = Alignment.Center,
-                            ) { Text(phone, style = setupFont(12f, FontWeight.SemiBold)) }
+                            ) { Text(localizedCopy(phone), style = setupFont(12f, FontWeight.SemiBold)) }
                         }
                     }
                 }
@@ -673,7 +674,7 @@ public fun StationNetworkSetup(
                 }
             }
             (error ?: warning)?.let {
-                Text(it, color = warningColor, style = setupFont(13f), modifier = Modifier.testTag("stationSetup.error"))
+                Text(localizedCopy(it), color = warningColor, style = setupFont(13f), modifier = Modifier.testTag("stationSetup.error"))
             }
         }
     }
@@ -762,7 +763,7 @@ public fun StationNetworkSetup(
                         Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 MonitorIcon(MonitorIcon.WIFI, null, Modifier.size(20.dp), MonitorPalette.text)
-                                Text(lockedNetwork.ssid, style = setupFont(15f))
+                                Text(localizedCopy(lockedNetwork.ssid), style = setupFont(15f))
                             }
                             Text(stringResource(R.string.appkit_cameras_are_using_this_network_remove),
                                 color = MonitorPalette.muted, style = setupFont(15f))
@@ -901,7 +902,7 @@ private fun SetupNavigationBar(
     // Measured from iOS 26: 44 dp glass controls 20 dp under the sheet top.
     Layout(
         content = {
-            Text(title, Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(localizedCopy(title), Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = MonitorPalette.text))
             when (leading) {
                 SetupBarAction.Cancel -> SetupBarButton(stringResource(R.string.appkit_cancel), enabled, Modifier, onLeading)
@@ -936,7 +937,7 @@ private fun SetupAlertButton(text: String, modifier: Modifier, onClick: () -> Un
     Box(
         modifier.height(44.dp).clip(CircleShape).background(Color.White.copy(alpha = .1f)).setupClickable(true, onClick),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = TextStyle(fontSize = 17.sp, color = MonitorPalette.text)) }
+    ) { Text(localizedCopy(text), style = TextStyle(fontSize = 17.sp, color = MonitorPalette.text)) }
 }
 
 @Composable
@@ -953,7 +954,7 @@ private fun SetupBarButton(text: String?, enabled: Boolean, modifier: Modifier, 
         if (text == null) {
             MonitorIcon(MonitorIcon.CHEVRON_LEFT, null, Modifier.size(22.dp), MonitorPalette.text)
         } else {
-            Text(text, style = TextStyle(fontSize = 17.sp, color = MonitorPalette.text))
+            Text(localizedCopy(text), style = TextStyle(fontSize = 17.sp, color = MonitorPalette.text))
         }
     }
 }
@@ -961,7 +962,7 @@ private fun SetupBarButton(text: String?, enabled: Boolean, modifier: Modifier, 
 /** The app's eyebrow (Settings cards, Cameras groups). */
 @Composable
 private fun SetupSection(text: String) {
-    Text(text, Modifier.semantics { heading() }, color = MonitorPalette.faint,
+    Text(localizedCopy(text), Modifier.semantics { heading() }, color = MonitorPalette.faint,
         style = setupFont(8.5f, FontWeight.Bold).copy(letterSpacing = 1.7.sp))
 }
 
@@ -974,7 +975,7 @@ private fun SetupSectionHeader(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 private fun SetupHint(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, color = MonitorPalette.muted, style = setupFont(11.5f))
+    Text(localizedCopy(text), modifier, color = MonitorPalette.muted, style = setupFont(11.5f))
 }
 
 @Composable
@@ -1010,8 +1011,8 @@ private fun SetupRow(
         if (progress) SetupSpinner(17.dp)
         else icon?.let { MonitorIcon(it, null, Modifier.size(17.dp), MonitorPalette.accent) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = setupFont(14.5f, FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            detail?.let { Text(it, color = detailColor ?: MonitorPalette.muted, style = setupFont(11f)) }
+            Text(localizedCopy(title), style = setupFont(14.5f, FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            detail?.let { Text(localizedCopy(it), color = detailColor ?: MonitorPalette.muted, style = setupFont(11f)) }
         }
         if (lock) MonitorIcon(MonitorIcon.LOCK, null, Modifier.size(13.dp), MonitorPalette.faint)
         if (chevron) MonitorIcon(MonitorIcon.CHEVRON_RIGHT, null, Modifier.size(16.dp), MonitorPalette.faint)
@@ -1026,7 +1027,7 @@ private fun SetupCheck(title: String, detail: String?) {
             MonitorIcon(MonitorIcon.CHECK, null, Modifier.size(12.dp), good)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = setupFont(13f, FontWeight.Medium))
+            Text(localizedCopy(title), style = setupFont(13f, FontWeight.Medium))
             detail?.let { SetupHint(it) }
         }
     }
@@ -1036,10 +1037,10 @@ private fun SetupCheck(title: String, detail: String?) {
 private fun SetupNumbered(number: Int, title: String, detail: String?) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.size(22.dp).background(MonitorPalette.accent.copy(alpha = .16f), CircleShape), contentAlignment = Alignment.Center) {
-            Text("$number", color = MonitorPalette.accent, style = setupFont(11f, FontWeight.Bold))
+            Text(localizedCopy("$number"), color = MonitorPalette.accent, style = setupFont(11f, FontWeight.Bold))
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = setupFont(13f, FontWeight.Medium))
+            Text(localizedCopy(title), style = setupFont(13f, FontWeight.Medium))
             detail?.let { SetupHint(it) }
         }
     }
@@ -1078,7 +1079,7 @@ private fun SetupInput(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.weight(1f)) {
-                    if (value.isEmpty()) Text(placeholder, color = SETUP_PLACEHOLDER, style = setupFont(15f))
+                    if (value.isEmpty()) Text(localizedCopy(placeholder), color = SETUP_PLACEHOLDER, style = setupFont(15f))
                     inner()
                 }
                 trailing?.invoke()

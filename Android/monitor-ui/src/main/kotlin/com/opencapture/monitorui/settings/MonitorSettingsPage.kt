@@ -1,5 +1,6 @@
 package com.opencapture.monitorui.settings
 
+import com.opencapture.monitorui.localizedCopy
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -141,11 +142,11 @@ public fun MonitorSettingsPage(
         Column(Modifier.fillMaxSize()) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(selection.title, style = MonitorTypography.text(17f, FontWeight.SemiBold), color = MonitorPalette.text)
-                    Text(if (selection == MonitorSettingsTab.SHARING) sharingSubtitle ?: selection.subtitle else selection.subtitle, style = MonitorTypography.text(10.5f), color = MonitorPalette.muted, maxLines = 2)
+                    Text(localizedCopy(selection.title), style = MonitorTypography.text(17f, FontWeight.SemiBold), color = MonitorPalette.text)
+                    Text(localizedCopy(if (selection == MonitorSettingsTab.SHARING) sharingSubtitle ?: selection.subtitle else selection.subtitle), style = MonitorTypography.text(10.5f), color = MonitorPalette.muted, maxLines = 2)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(selection.pill.uppercase(),
+                    Text(localizedCopy(selection.pill).uppercase(),
                         style = MonitorTypography.readout(10f, FontWeight.Bold).copy(letterSpacing = 0.6.sp, color = MonitorPalette.accent),
                         modifier = Modifier.border(1.dp, MonitorPalette.accent.copy(alpha = 0.16f), CircleShape)
                             .padding(horizontal = 10.dp, vertical = 6.dp))
@@ -193,9 +194,9 @@ private fun SettingsTab(
         separator = separator, accessibilityLabel = tab.title) {
         Column(Modifier.then(if (vertical) Modifier.fillMaxWidth() else Modifier),
             verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(tab.title, style = MonitorTypography.text(12.5f, FontWeight.SemiBold),
+            Text(localizedCopy(tab.title), style = MonitorTypography.text(12.5f, FontWeight.SemiBold),
                 color = if (selected) MonitorPalette.accent else MonitorPalette.muted, maxLines = 1)
-            Text(subtitle ?: tab.rail, style = MonitorTypography.text(10f), color = MonitorPalette.faint, maxLines = 1)
+            Text(localizedCopy(subtitle ?: tab.rail), style = MonitorTypography.text(10f), color = MonitorPalette.faint, maxLines = 1)
         }
     }
 }
@@ -217,7 +218,7 @@ private fun SettingsSessionStatus(isLive: Boolean, phaseLabel: String, modifier:
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(if (isLive) stringResource(R.string.monitor_active_link) else stringResource(R.string.monitor_no_camera_connected),
                 style = MonitorTypography.text(11.5f, FontWeight.SemiBold), color = MonitorPalette.text, maxLines = 1)
-            Text(phaseLabel, style = MonitorTypography.text(9f), color = MonitorPalette.muted,
+            Text(localizedCopy(phaseLabel), style = MonitorTypography.text(9f), color = MonitorPalette.muted,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

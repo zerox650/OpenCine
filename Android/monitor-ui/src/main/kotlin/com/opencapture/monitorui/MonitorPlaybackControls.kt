@@ -216,7 +216,7 @@ fun MonitorPlaybackActionChip(
         )
         if (title != null) {
             Text(
-                title,
+                localizedCopy(title),
                 color = tint,
                 style = MonitorTypography.text(12f, FontWeight.SemiBold),
             )

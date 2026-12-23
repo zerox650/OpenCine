@@ -50,6 +50,6 @@ private fun LegalLink(title: String, id: String, action: () -> Unit) {
         Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp).clickable(role = Role.Button, onClick = action).testTag(id),
         contentAlignment = Alignment.Center,
     ) {
-        Text(title, color = MonitorPalette.secondary, style = MonitorTypography.text(11f))
+        Text(localizedCopy(title), color = MonitorPalette.secondary, style = MonitorTypography.text(11f))
     }
 }

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.aspectRatio
@@ -207,7 +208,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     MediaCircleIconButton(MonitorIcon.X, stringResource(R.string.controls_back_to_media), { if (!model.back()) model.close(close) },
                         enabled = !state.closing, modifier = Modifier.testTag("monitor.photo.back"))
-                    Text(displayRecord.asset.filename, color = LiveDesign.text, style = LiveType.ui(14f, FontWeight.SemiBold),
+                    Text(localizedCopy(displayRecord.asset.filename), color = LiveDesign.text, style = LiveType.ui(14f, FontWeight.SemiBold),
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     if (model.variants.size > 1) photoVariantChoices(model.variants, displayRecord.asset.id,
                         !state.variantSwitching && model.isCurrent) { model.selectVariant(it, loaders, policy) }
@@ -281,7 +282,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                         deletedReturning(proof.admission)
                     else if (deletedReturning == null) (deleted ?: close)()
                 } })
-            state.failure?.let { message -> AlertDialog(onDismissRequest = model::dismissFailure, text = { Text(message) },
+            state.failure?.let { message -> AlertDialog(onDismissRequest = model::dismissFailure, text = { Text(localizedCopy(message)) },
                 confirmButton = { TextButton(model::dismissFailure) { Text(stringResource(R.string.controls_ok)) } }) }
         }
     }
@@ -297,7 +298,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
         },
         horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         choices.forEach { choice ->
-            Text(choice.label, color = if (choice.id == selected) LiveDesign.accent else LiveDesign.muted,
+            Text(localizedCopy(choice.label), color = if (choice.id == selected) LiveDesign.accent else LiveDesign.muted,
                 style = LiveType.mono(10f, FontWeight.Bold),
                 modifier = Modifier.background(if (choice.id == selected) LiveDesign.accentDim else Color.Transparent,
                     androidx.compose.foundation.shape.CircleShape)
@@ -416,7 +417,7 @@ private fun MonitorPhotoInfoPanel(rows: List<MonitorPlaybackMetadataValue>?, mod
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(row.title.uppercase(), color = LiveDesign.muted, style = MonitorType.mono(10f, FontWeight.Bold),
                         modifier = Modifier.width(92.dp))
-                    Text(row.value, color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold),
+                    Text(localizedCopy(row.value), color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold),
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

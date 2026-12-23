@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -101,6 +102,6 @@ public fun MonitorPhotoRelease(
         contentAlignment = Alignment.Center,
     ) {
         MonitorRecordLamp(recording = false, photo = true, modifier = Modifier.fillMaxSize().alpha(if (capturing) .5f else 1f))
-        timerRemaining?.let { Text("$it", color = Color.Black, style = MonitorTypography.text(30f, FontWeight.Bold), maxLines = 1) }
+        timerRemaining?.let { Text(localizedCopy("$it"), color = Color.Black, style = MonitorTypography.text(30f, FontWeight.Bold), maxLines = 1) }
     }
 }

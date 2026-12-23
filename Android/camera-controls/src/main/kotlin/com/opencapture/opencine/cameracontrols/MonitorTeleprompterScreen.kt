@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.content.ClipboardManager
 import android.content.Context
@@ -214,7 +215,7 @@ private fun ScriptField(value: String, onChange: (String) -> Unit, label: String
 
 @Composable
 private fun ScriptNote(text: String, error: Boolean = false) {
-    Text(text, style = MonitorTypography.text(13f, FontWeight.Normal),
+    Text(localizedCopy(text), style = MonitorTypography.text(13f, FontWeight.Normal),
         color = if (error) MonitorPalette.recording else MonitorPalette.secondary,
         modifier = if (error) Modifier.testTag("teleprompter.error") else Modifier)
 }

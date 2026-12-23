@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit.diagnostics
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import android.graphics.BitmapFactory
@@ -265,7 +266,7 @@ public fun ManualProblemReportDialog(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.appkit_what_happened)) },
                     supportingText = {
-                        Text("${message.length}/${ManualProblemReport.MESSAGE_MAX}", color = MonitorPalette.faint)
+                        Text(localizedCopy("${message.length}/${ManualProblemReport.MESSAGE_MAX}"), color = MonitorPalette.faint)
                     },
                     minLines = 4,
                     maxLines = 8,
@@ -277,7 +278,7 @@ public fun ManualProblemReportDialog(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.appkit_reply_email_optional)) },
                     supportingText = {
-                        Text("${email.length}/${ManualProblemReport.EMAIL_MAX}", color = MonitorPalette.faint)
+                        Text(localizedCopy("${email.length}/${ManualProblemReport.EMAIL_MAX}"), color = MonitorPalette.faint)
                     },
                     singleLine = true,
                     colors = fieldColors,
@@ -310,7 +311,7 @@ public fun ManualProblemReportDialog(
                         color = MonitorPalette.muted,
                     )
                     Text(
-                        preview,
+                        localizedCopy(preview),
                         style = MonitorTypography.readout(10f),
                         color = MonitorPalette.text,
                         modifier =
@@ -382,7 +383,7 @@ public fun ManualProblemReportDialog(
                 color = MonitorPalette.muted,
             )
             error?.let {
-                Text(it, style = MonitorTypography.text(12f, FontWeight.SemiBold), color = MonitorPalette.recording)
+                Text(localizedCopy(it), style = MonitorTypography.text(12f, FontWeight.SemiBold), color = MonitorPalette.recording)
             }
             Row(
                 Modifier.fillMaxWidth(),

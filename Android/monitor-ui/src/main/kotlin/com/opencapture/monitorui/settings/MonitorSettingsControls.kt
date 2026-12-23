@@ -1,5 +1,6 @@
 package com.opencapture.monitorui.settings
 
+import com.opencapture.monitorui.localizedCopy
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -77,7 +78,7 @@ fun MonitorSettingsRowCard(
                     .heightIn(min = com.opencapture.monitorui.MonitorLayoutPolicy.SETTINGS_TITLE_MIN_HEIGHT.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(title, style = chromeStyle(13f, FontWeight.SemiBold), color = MonitorPalette.text)
+                Text(localizedCopy(title), style = chromeStyle(13f, FontWeight.SemiBold), color = MonitorPalette.text)
                 Spacer(Modifier.weight(1f))
                 if (onReset != null) MonitorSettingsResetButton(onClick = onReset)
             }
@@ -127,7 +128,7 @@ internal fun SettingsInlineRowLayout(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                title,
+                localizedCopy(title),
                 style = chromeStyle(12.5f, FontWeight.SemiBold),
                 color = MonitorPalette.text,
                 maxLines = if (stacked) 2 else 1,
@@ -164,7 +165,7 @@ internal fun SettingsInlineRowLayout(
         }
         if (inspectorHelp == true && !help.isNullOrEmpty()) {
             Text(
-                help,
+                localizedCopy(help),
                 modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
                 style = chromeStyle(10f, FontWeight.Normal),
                 color = MonitorPalette.muted,
@@ -234,7 +235,7 @@ fun MonitorSettingsHelpBadge(text: String) {
                         .padding(12.dp),
                 ) {
                     Text(
-                        text,
+                        localizedCopy(text),
                         style = chromeStyle(12f, FontWeight.Normal),
                         color = MonitorPalette.text,
                     )
@@ -265,7 +266,7 @@ fun MonitorSettingsSwitchGraphic(isOn: Boolean) {
 @Composable
 fun MonitorSettingsValueText(value: String) {
     Text(
-        value,
+        localizedCopy(value),
         style = chromeStyle(12.5f, FontWeight.Medium, mono = true),
         color = MonitorPalette.muted,
         maxLines = 1,

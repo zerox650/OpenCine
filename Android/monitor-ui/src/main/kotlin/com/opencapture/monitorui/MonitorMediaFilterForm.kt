@@ -156,7 +156,7 @@ fun MonitorMediaFilterForm(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 FilterDateChip("Start", dateStartLabel, Modifier.weight(1f), onPickStart)
-                Text("–", color = MonitorPalette.muted, style = MonitorTypography.text(10.5f, FontWeight.SemiBold))
+                Text(localizedCopy("–"), color = MonitorPalette.muted, style = MonitorTypography.text(10.5f, FontWeight.SemiBold))
                 FilterDateChip("End", dateEndLabel, Modifier.weight(1f), onPickEnd)
             }
         }
@@ -257,7 +257,7 @@ private fun FilterChoices(title: String, choices: List<MonitorMediaFilterChoice>
 @Composable
 private fun FilterChoice(group: String, choice: MonitorMediaFilterChoice, active: Boolean, horizontal: Boolean, onToggle: (String) -> Unit) {
     Text(
-        choice.label,
+        localizedCopy(choice.label),
         color = if (active) MonitorPalette.accent else MonitorPalette.muted,
         style = MonitorTypography.text(10f, FontWeight.SemiBold),
         modifier = (if (horizontal) Modifier.filterChoiceClickable { onToggle(choice.id) } else Modifier.fillMaxWidth())

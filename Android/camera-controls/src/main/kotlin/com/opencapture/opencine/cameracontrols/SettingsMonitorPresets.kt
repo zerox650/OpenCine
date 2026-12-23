@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -87,7 +88,7 @@ internal fun SettingsMonitorPresets(model: MonitorSetupPresetsModel?, feedback: 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (current == MonitorPresetPrompt.SaveNew) Text(stringResource(R.string.controls_saves_the_monitor_as_it_is))
                     OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true,
-                        placeholder = { Text(model.suggestedName) },
+                        placeholder = { Text(localizedCopy(model.suggestedName)) },
                         modifier = Modifier.fillMaxWidth().testTag("monitor.settings.monitorPresets.name"))
                 }
             },
@@ -101,12 +102,12 @@ internal fun SettingsMonitorPresets(model: MonitorSetupPresetsModel?, feedback: 
         is MonitorPresetPrompt.SaveOver -> AlertDialog(onDismissRequest = { prompt = null },
             title = { Text(stringResource(R.string.controls_save_over_preset)) },
             text = { Text(stringResource(R.string.controls_x_takes_the_monitor_as_it, current.preset.name)) },
-            confirmButton = { TextButton(onClick = { prompt = null; model.saveOver(current.preset.id) }) { Text(Copy.SAVE_OVER) } },
+            confirmButton = { TextButton(onClick = { prompt = null; model.saveOver(current.preset.id) }) { Text(localizedCopy(Copy.SAVE_OVER)) } },
             dismissButton = { TextButton(onClick = { prompt = null }) { Text(stringResource(R.string.controls_cancel)) } })
         is MonitorPresetPrompt.Delete -> AlertDialog(onDismissRequest = { prompt = null },
             title = { Text(stringResource(R.string.controls_delete_preset)) },
             text = { Text(Copy.deleteMessage(current.preset.name)) },
-            confirmButton = { TextButton(onClick = { prompt = null; model.delete(current.preset.id) }) { Text(Copy.DELETE) } },
+            confirmButton = { TextButton(onClick = { prompt = null; model.delete(current.preset.id) }) { Text(localizedCopy(Copy.DELETE)) } },
             dismissButton = { TextButton(onClick = { prompt = null }) { Text(stringResource(R.string.controls_cancel)) } })
     }
 }
@@ -136,19 +137,19 @@ private fun MonitorPresetRow(
                 .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(preset.name, style = MonitorTypography.text(13f, FontWeight.SemiBold),
+                    Text(localizedCopy(preset.name), style = MonitorTypography.text(13f, FontWeight.SemiBold),
                         color = MonitorPalette.text, maxLines = 1)
-                    Text(summary, style = MonitorTypography.text(11f), color = MonitorPalette.muted, maxLines = 2)
+                    Text(localizedCopy(summary), style = MonitorTypography.text(11f), color = MonitorPalette.muted, maxLines = 2)
                 }
                 Text(Copy.APPLY.uppercase(), style = MonitorTypography.text(10.5f, FontWeight.Bold),
                     color = MonitorPalette.accent)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text(Copy.SAVE_OVER) },
+                DropdownMenuItem(text = { Text(localizedCopy(Copy.SAVE_OVER)) },
                     onClick = { menu = false; ask(MonitorPresetPrompt.SaveOver(preset)) })
-                DropdownMenuItem(text = { Text(Copy.RENAME) },
+                DropdownMenuItem(text = { Text(localizedCopy(Copy.RENAME)) },
                     onClick = { menu = false; ask(MonitorPresetPrompt.Rename(preset)) })
-                DropdownMenuItem(text = { Text(Copy.DELETE) },
+                DropdownMenuItem(text = { Text(localizedCopy(Copy.DELETE)) },
                     onClick = { menu = false; ask(MonitorPresetPrompt.Delete(preset)) })
             }
         }
@@ -157,6 +158,6 @@ private fun MonitorPresetRow(
 
 @Composable
 private fun MonitorPresetNote(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MonitorTypography.text(11f), color = MonitorPalette.muted,
+    Text(localizedCopy(text), style = MonitorTypography.text(11f), color = MonitorPalette.muted,
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp))
 }

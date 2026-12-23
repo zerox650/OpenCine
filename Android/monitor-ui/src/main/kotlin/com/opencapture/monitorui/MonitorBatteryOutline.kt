@@ -121,7 +121,7 @@ fun MonitorBatteryOutlineRow(percent: Int, charging: Boolean, camera: Boolean, b
                         if (charging) MonitorIcon(MonitorIcon.ZAP, null, Modifier.size(7.dp), tint)
                         if (bars != null) MonitorGaugeBars(bars, barCount, tint)
                         else Text(
-                            readout,
+                            localizedCopy(readout),
                             color = tint,
                             style =
                                 MonitorTypography.text(10f, FontWeight.Medium).copy(

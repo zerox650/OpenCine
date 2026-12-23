@@ -238,7 +238,7 @@ fun MonitorRecordingReadout(status: MonitorStatusPresentation, modifier: Modifie
         Text(status.recordingLabel + (if (fit?.recordingSpacing == 0f) " " else ""), color = if (status.recording == true) MonitorPalette.recording else MonitorPalette.text,
             style = MonitorTypography.text(10f, FontWeight.SemiBold)
                 .let { if (fit != null) it.copy(letterSpacing = fit.tracking.sp) else it }, maxLines = 1)
-        Text(status.elapsedLabel, color = MonitorPalette.muted,
+        Text(localizedCopy(status.elapsedLabel), color = MonitorPalette.muted,
             style = MonitorTypography.text(10f, FontWeight.SemiBold)
                 .let { if (fit != null) it.copy(letterSpacing = fit.tracking.sp) else it }, maxLines = 1)
     }

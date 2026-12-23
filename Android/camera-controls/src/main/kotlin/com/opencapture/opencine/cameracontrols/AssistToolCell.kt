@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,7 +68,7 @@ fun AssistToolCell(
             AssistToolGlyph(tool, tint, Modifier.size(19.dp))
         }
         Text(
-            tool.chipLabel,
+            localizedCopy(tool.chipLabel),
             style = LiveType.mono(9f, FontWeight.Medium).copy(letterSpacing = 0.9.sp),
             color = tint,
             maxLines = 1,

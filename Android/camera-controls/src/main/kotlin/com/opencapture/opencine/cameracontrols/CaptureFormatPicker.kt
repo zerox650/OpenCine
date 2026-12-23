@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -160,7 +161,7 @@ fun <T> CaptureFormatPicker(
                 submit(position.select(position.imageArea, position.aspect, sizes[index], choices, latestEnabled && latestCurrent()))
             }
             position.resolution?.detail?.let { detail ->
-                Text(detail, style = LiveType.ui(12f), color = LiveDesign.muted,
+                Text(localizedCopy(detail), style = LiveType.ui(12f), color = LiveDesign.muted,
                     modifier = Modifier.testTag("monitor.capture.format.size"))
             }
         }

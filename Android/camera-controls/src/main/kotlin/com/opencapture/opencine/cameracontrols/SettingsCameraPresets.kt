@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +81,7 @@ internal fun SettingsCameraPresets(model: CameraSettingsPresetsModel?, feedback:
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.controls_saves_the_camera_s_current_exposure))
                 OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true,
-                    placeholder = { Text(model.suggestedName) },
+                    placeholder = { Text(localizedCopy(model.suggestedName)) },
                     modifier = Modifier.fillMaxWidth().testTag("monitor.settings.presets.name"))
             }
         },
@@ -105,7 +106,7 @@ private fun PresetRow(
         Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(preset.name, style = MonitorTypography.text(13f, FontWeight.SemiBold), color = MonitorPalette.text,
+                Text(localizedCopy(preset.name), style = MonitorTypography.text(13f, FontWeight.SemiBold), color = MonitorPalette.text,
                     maxLines = 1)
                 Text(CameraSettingsPresetCopy.summary(preset), style = MonitorTypography.text(11f),
                     color = MonitorPalette.muted, maxLines = 2)
@@ -122,6 +123,6 @@ private fun PresetRow(
 
 @Composable
 private fun PresetNote(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MonitorTypography.text(11f), color = MonitorPalette.muted,
+    Text(localizedCopy(text), style = MonitorTypography.text(11f), color = MonitorPalette.muted,
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp))
 }

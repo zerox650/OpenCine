@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.activity.compose.BackHandler
@@ -428,7 +429,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                         color = if (accent || panel?.key == value.id) MonitorPalette.accent else MonitorPalette.text,
                         maxLines = 1, softWrap = false)
                 }
-                if (caption != null) Text(caption, color = MonitorPalette.text,
+                if (caption != null) Text(localizedCopy(caption), color = MonitorPalette.text,
                     style = MonitorTypography.text(11f, FontWeight.SemiBold), maxLines = 1,
                     modifier = Modifier.offset(y = 18.dp))
             }
@@ -505,13 +506,13 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                 fun line(value: MonitorOperatorLiveReadout<K, S>) =
                     MonitorPortraitReadoutLine(displayValue(value), if (value.icon != null) 19f else 0f)
                 rememberMonitorPortraitSingleRowFit(layout.status.width, recording, status.showsRecording,
-                    status.showsTimecode, line(top), below.map(::line), caption,
+                    status.showsTimecode && !photo, line(top), below.map(::line), caption,
                     maximumSize = if (layout.tablet) 25f else 23f,
                     primaryIsDetail = top.section == MonitorDisplaySection.CODEC,
                     maximumPrimarySize = if (layout.tablet) 22f else 20f, maximumDetailSize = 13f)
             } else null
             CompositionLocalProvider(LocalMonitorPortraitPrimaryFit provides fit) {
-            MonitorStatusChrome(layout, recording, status.showsTimecode && !command, status.showsRecording && !command,
+            MonitorStatusChrome(layout, recording, status.showsTimecode && !photo && !command, status.showsRecording && !command,
                 !usesCompactTelemetry,
                 modifier = edit(sections.status),
                 minimumOccupiedTop = if (usesCompactTelemetry) compactTelemetryMinimumStatusTop else 0f,
@@ -692,7 +693,10 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                         }
                     }
                 }
-                if (sections.assists in mounted && !inspecting) CompositionLocalProvider(
+                // A presented capture panel owns the screen. Keep the assist palette out of its
+                // way while one is open, otherwise the palette peeks past the plate and covers
+                // the panel's own header and values (the inspector hides it for the same reason).
+                if (sections.assists in mounted && !inspecting && panel == null) CompositionLocalProvider(
                     LocalMonitorAssistExpansion provides paletteExpansion) { MonitorAssistPalette(tools,
                     layout.portrait, !interactive, { it.isOn }, { it.tool?.title ?: it.title },
                     { it.tool?.chipLabel ?: it.label }, hasOptions,
@@ -771,7 +775,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                         .monitorChromeClickable(enabled = interactive) { if (interactive && currentSource()) value.toggle() }
                         .testTag("split_comparison_key")
                         .semantics { contentDescription = value.title }, contentAlignment = Alignment.Center) {
-                        Text("50/50", style = MonitorTypography.text(11f, FontWeight.Bold), color = if (value.muted) MonitorPalette.muted else MonitorPalette.accent)
+                        Text(localizedCopy("50/50"), style = MonitorTypography.text(11f, FontWeight.Bold), color = if (value.muted) MonitorPalette.muted else MonitorPalette.accent)
                     } }
                 }
             }

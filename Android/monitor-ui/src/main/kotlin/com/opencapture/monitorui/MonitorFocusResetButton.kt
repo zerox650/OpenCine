@@ -44,7 +44,7 @@ fun MonitorFocusResetButton(
             .semantics { contentDescription = title },
         contentAlignment = Alignment.Center,
     ) {
-        if (pending) Text("…", color = foreground, style = MonitorTypography.text(18f, FontWeight.SemiBold))
+        if (pending) Text(localizedCopy("…"), color = foreground, style = MonitorTypography.text(18f, FontWeight.SemiBold))
         else MonitorIcon(MonitorIcon.ROTATE_CW, null, Modifier.size(18.dp), foreground)
     }
 }

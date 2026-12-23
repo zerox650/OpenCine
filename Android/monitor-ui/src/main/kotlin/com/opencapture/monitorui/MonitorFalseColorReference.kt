@@ -60,7 +60,7 @@ fun MonitorFalseColorReference(values: MonitorFalseColorReferenceValues, modifie
             modifier = Modifier.align(Alignment.TopStart),
         )
         Text(
-            values.subtitle,
+            localizedCopy(values.subtitle),
             color = MonitorPalette.muted,
             fontSize = 7.5.sp,
             lineHeight = 9.sp,
@@ -71,7 +71,7 @@ fun MonitorFalseColorReference(values: MonitorFalseColorReferenceValues, modifie
             Box(Modifier.align(Alignment.BottomStart).fillMaxSize().padding(top = 26.dp)) {
                 values.markers.forEach { marker ->
                     Text(
-                        marker.label,
+                        localizedCopy(marker.label),
                         color = MonitorPalette.muted,
                         fontSize = 5.5.sp,
                         lineHeight = 7.sp,
@@ -91,7 +91,7 @@ fun MonitorFalseColorReference(values: MonitorFalseColorReferenceValues, modifie
             ) {
                 values.axisLabels.forEach { label ->
                     Text(
-                        label,
+                        localizedCopy(label),
                         color = MonitorPalette.muted,
                         fontSize = 5.5.sp,
                         lineHeight = 7.sp,

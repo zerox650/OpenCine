@@ -175,10 +175,10 @@ private fun MonitorCameraValueTile(item: MonitorValue, sizing: Modifier, valueSt
         Row(Modifier.alpha(if (item.dimmed) MONITOR_DIMMED_VALUE_ALPHA else 1f),
             horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
             item.valueIcon?.let { MonitorIcon(it, null, Modifier.size(17.dp), valueTint) }
-            Text(item.value, color = valueTint, style = valueStyle, maxLines = 1, softWrap = false)
+            Text(localizedCopy(item.value), color = valueTint, style = valueStyle, maxLines = 1, softWrap = false)
             item.badgeIcon?.let { MonitorIcon(it, null, Modifier.size(11.dp), valueTint) }
         }
-        Text(item.label, color = if (item.selected) MonitorPalette.accent else MonitorPalette.muted,
+        Text(localizedCopy(item.label), color = if (item.selected) MonitorPalette.accent else MonitorPalette.muted,
             style = labelStyle, maxLines = 1)
     }
 }
@@ -250,7 +250,7 @@ fun MonitorPageHeading(title: String, kicker: String) {
         // iOS `MonitorPageHeading` uppercases the brand line.
         Text(if (MonitorIosParity.enabled) kicker.uppercase() else kicker, color = MonitorPalette.accent,
             style = MonitorTypography.text(8.5f, FontWeight.Bold).copy(letterSpacing = 1.7.sp), maxLines = 1)
-        Text(title, color = MonitorPalette.text,
+        Text(localizedCopy(title), color = MonitorPalette.text,
             style = MonitorTypography.text(MonitorLayoutPolicy.cameraPageTitleSize(tablet), FontWeight.SemiBold)
                 .copy(letterSpacing = (-0.2).sp),
             maxLines = 1, overflow = TextOverflow.Ellipsis)

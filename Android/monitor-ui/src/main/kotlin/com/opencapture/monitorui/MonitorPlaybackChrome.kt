@@ -93,7 +93,7 @@ fun MonitorPlaybackHeader(title: String, subtitle: String, source: String, portr
     val identity: @Composable RowScope.() -> Unit = {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MonitorPlaybackLayout.IDENTITY_SPACING.dp)) {
             Text(
-                title,
+                localizedCopy(title),
                 modifier = Modifier.testTag("monitor.playback.title"),
                 style = MonitorTypography.text(MonitorPlaybackLayout.TITLE_SIZE, FontWeight.SemiBold),
                 maxLines = 1,
@@ -101,7 +101,7 @@ fun MonitorPlaybackHeader(title: String, subtitle: String, source: String, portr
             )
             if (subtitle.isNotBlank()) {
                 Text(
-                    subtitle,
+                    localizedCopy(subtitle),
                     style = MonitorTypography.text(MonitorPlaybackLayout.SUBTITLE_SIZE),
                     color = MonitorPalette.muted,
                     maxLines = if (portrait) 2 else 1,
@@ -110,7 +110,7 @@ fun MonitorPlaybackHeader(title: String, subtitle: String, source: String, portr
             }
             if (source.isNotBlank()) {
                 Text(
-                    source,
+                    localizedCopy(source),
                     style = MonitorTypography.text(MonitorPlaybackLayout.SOURCE_SIZE, FontWeight.Bold)
                         .copy(letterSpacing = MonitorPlaybackLayout.SOURCE_TRACKING.sp),
                     color = MonitorPalette.secondary,
@@ -165,8 +165,8 @@ fun MonitorPlaybackFooter(position: String, duration: String, portrait: Boolean,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(position, style = MonitorTypography.readout(11f, FontWeight.Bold))
-                Text(duration, color = MonitorPalette.secondary, style = MonitorTypography.readout(11f))
+                Text(localizedCopy(position), style = MonitorTypography.readout(11f, FontWeight.Bold))
+                Text(localizedCopy(duration), color = MonitorPalette.secondary, style = MonitorTypography.readout(11f))
             }
             scrubber()
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -206,7 +206,7 @@ fun MonitorMetadataDrawer(rows: List<MonitorMetadataRow>, modifier: Modifier = M
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                MonitorPlaybackCopy.CLIP_INFORMATION_TITLE,
+                localizedCopy(MonitorPlaybackCopy.CLIP_INFORMATION_TITLE),
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
                 style = MonitorTypography.text(9f, FontWeight.Bold).copy(letterSpacing = 1.8.sp),
             )
@@ -220,9 +220,9 @@ fun MonitorMetadataDrawer(rows: List<MonitorMetadataRow>, modifier: Modifier = M
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
-                    Text(row.label, color = MonitorPalette.muted, style = MonitorTypography.text(11f, FontWeight.SemiBold))
+                    Text(localizedCopy(row.label), color = MonitorPalette.muted, style = MonitorTypography.text(11f, FontWeight.SemiBold))
                     Text(
-                        row.value,
+                        localizedCopy(row.value),
                         modifier = Modifier.weight(1f),
                         color = MonitorPalette.secondary,
                         style = MonitorTypography.readout(11f),

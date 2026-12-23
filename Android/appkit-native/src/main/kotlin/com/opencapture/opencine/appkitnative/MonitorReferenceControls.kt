@@ -1,5 +1,6 @@
 package com.opencapture.opencine.appkitnative
 
+import com.opencapture.monitorui.localizedCopy
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -125,9 +126,9 @@ private fun ReferenceOptions(store: MonitorReferenceStore, canCapture: Boolean, 
             Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 if (reference != null) ReferenceImage(reference) else {
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text(MonitorReferenceCopy.NO_REFERENCE, color = MonitorPalette.text,
+                        Text(localizedCopy(MonitorReferenceCopy.NO_REFERENCE), color = MonitorPalette.text,
                             style = MonitorTypography.text(13f, FontWeight.SemiBold))
-                        Text(MonitorReferenceCopy.NO_REFERENCE_HINT, color = MonitorPalette.secondary,
+                        Text(localizedCopy(MonitorReferenceCopy.NO_REFERENCE_HINT), color = MonitorPalette.secondary,
                             style = MonitorTypography.text(12f))
                     }
                 }
@@ -142,7 +143,7 @@ private fun ReferenceOptions(store: MonitorReferenceStore, canCapture: Boolean, 
                     else -> null
                 }
                 if (status != null) {
-                    Text(status, Modifier.padding(top = 8.dp), color = MonitorPalette.secondary,
+                    Text(localizedCopy(status), Modifier.padding(top = 8.dp), color = MonitorPalette.secondary,
                         style = MonitorTypography.text(12f))
                 }
                 if (reference != null && compatible) ReferenceSettings(store)
@@ -245,9 +246,9 @@ private fun rememberReferenceSaveFlow(
     }
     if (failed) AlertDialog(
         onDismissRequest = { failed = false },
-        title = { Text(MonitorReferenceCopy.UNAVAILABLE_TITLE) },
-        text = { Text(if (playback) MonitorReferenceCopy.UNAVAILABLE_PLAYBACK else MonitorReferenceCopy.UNAVAILABLE_LIVE) },
-        confirmButton = { TextButton(onClick = { failed = false }) { Text(MonitorReferenceCopy.OK) } },
+        title = { Text(localizedCopy(MonitorReferenceCopy.UNAVAILABLE_TITLE)) },
+        text = { Text(localizedCopy(if (playback) MonitorReferenceCopy.UNAVAILABLE_PLAYBACK else MonitorReferenceCopy.UNAVAILABLE_LIVE)) },
+        confirmButton = { TextButton(onClick = { failed = false }) { Text(localizedCopy(MonitorReferenceCopy.OK)) } },
     )
     return { if (store.reference == null) save() else confirming = true }
 }

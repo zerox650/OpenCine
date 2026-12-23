@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -71,12 +72,12 @@ public fun MonitorRecoveryOverlay(
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        title,
+                        localizedCopy(title),
                         color = MonitorPalette.text,
                         style = MonitorTypography.text(16f, FontWeight.SemiBold),
                     )
                     Text(
-                        detail,
+                        localizedCopy(detail),
                         color = MonitorPalette.muted,
                         style = MonitorTypography.text(12f, FontWeight.Medium),
                     )
@@ -112,7 +113,7 @@ private fun RecoveryAction(
     ) {
         MonitorIcon(icon, null, Modifier.size(13.dp), tint)
         Text(
-            title,
+            localizedCopy(title),
             color = tint,
             style = MonitorTypography.text(13f, FontWeight.SemiBold),
             maxLines = 1,

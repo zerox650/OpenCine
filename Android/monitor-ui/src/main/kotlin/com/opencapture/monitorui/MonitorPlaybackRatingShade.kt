@@ -49,7 +49,7 @@ public fun MonitorPlaybackRatingDetails(stars: Int?, levels: List<Int>, enabled:
     Column(modifier, horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (expanded) MonitorStarRating(stars, select, levels, enabled,
             identifierPrefix = "monitor.playback.rating")
-        if (notice != null) Text(notice, style = MonitorTypography.text(12f), color = MonitorPalette.text,
+        if (notice != null) Text(localizedCopy(notice), style = MonitorTypography.text(12f), color = MonitorPalette.text,
             modifier = Modifier.testTag("monitor.playback.rating.notice").padding(8.dp))
     }
 }

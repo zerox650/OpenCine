@@ -116,7 +116,7 @@ private fun MonitorSelectionChip(
         horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
     ) {
         MonitorIcon(icon, null, Modifier.size(13.dp), tint)
-        if (text != null) Text(text, Modifier.clearAndSetSemantics {}, color = tint,
+        if (text != null) Text(localizedCopy(text), Modifier.clearAndSetSemantics {}, color = tint,
             style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, softWrap = false)
     }
 }

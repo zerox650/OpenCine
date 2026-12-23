@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -16,10 +17,10 @@ public fun OperatorConsentDialog(owner: OperatorConsent) {
     pending?.let { request ->
         AlertDialog(
             onDismissRequest = { owner.cancel(request.id) },
-            title = { Text(request.title) },
-            text = { Text(request.message) },
-            confirmButton = { TextButton(onClick = { owner.confirm(request.id) }) { Text(request.confirmTitle) } },
-            dismissButton = { TextButton(onClick = { owner.cancel(request.id) }) { Text(request.cancelTitle) } },
+            title = { Text(localizedCopy(request.title)) },
+            text = { Text(localizedCopy(request.message)) },
+            confirmButton = { TextButton(onClick = { owner.confirm(request.id) }) { Text(localizedCopy(request.confirmTitle)) } },
+            dismissButton = { TextButton(onClick = { owner.cancel(request.id) }) { Text(localizedCopy(request.cancelTitle)) } },
         )
     }
 }

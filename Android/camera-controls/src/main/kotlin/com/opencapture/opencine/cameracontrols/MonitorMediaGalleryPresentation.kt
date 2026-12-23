@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -113,9 +114,9 @@ public fun MonitorMediaGalleryStorageCards(values: List<MonitorMediaGalleryStora
                     role = Role.RadioButton; selected = value.selected }
                 .chromeClickable(onClick = { select(value.id) }).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(value.title, color = if (value.selected) LiveDesign.accent else LiveDesign.text,
+                Text(localizedCopy(value.title), color = if (value.selected) LiveDesign.accent else LiveDesign.text,
                     style = LiveType.ui(11f, FontWeight.SemiBold), maxLines = 1)
-                Text(value.summary, color = LiveDesign.muted, style = LiveType.ui(9f, FontWeight.Medium), maxLines = if (horizontal) 1 else 2)
+                Text(localizedCopy(value.summary), color = LiveDesign.muted, style = LiveType.ui(9f, FontWeight.Medium), maxLines = if (horizontal) 1 else 2)
             }
         }
     }

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -63,11 +64,11 @@ fun <RowID, Request> MonitorIndependentSettingsPanel(
                     // A row without a request stays tappable so its host can explain the refusal.
                     Row(Modifier.fillMaxWidth().alpha(if (row.request == null) 0.35f else 1f),
                         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(row.title, style = LiveType.ui(12f, FontWeight.SemiBold), color = LiveDesign.muted,
+                        Text(localizedCopy(row.title), style = LiveType.ui(12f, FontWeight.SemiBold), color = LiveDesign.muted,
                             modifier = Modifier.width(44.dp).semantics { heading() }.testTag("$identifier.title"))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             row.current?.takeUnless { it in row.options }?.let { current ->
-                                Text(current, style = LiveType.ui(13f, FontWeight.SemiBold), color = LiveDesign.text,
+                                Text(localizedCopy(current), style = LiveType.ui(13f, FontWeight.SemiBold), color = LiveDesign.text,
                                     modifier = Modifier.testTag("$identifier.current"))
                             }
                             if (row.options.isNotEmpty()) {
@@ -78,7 +79,7 @@ fun <RowID, Request> MonitorIndependentSettingsPanel(
                                             { row.select(option, interactionEnabled, currentSource, onSelect, onUnavailable) },
                                             modifier = Modifier.weight(1f).testTag("$identifier.option.$index"),
                                             enabled = interactionEnabled, accessibilityLabel = option, horizontalPadding = 14.dp) {
-                                            Text(option, style = LiveType.ui(13f, FontWeight.SemiBold),
+                                            Text(localizedCopy(option), style = LiveType.ui(13f, FontWeight.SemiBold),
                                                 color = if (selected) LiveDesign.accent else LiveDesign.text)
                                         }
                                     }
@@ -87,7 +88,7 @@ fun <RowID, Request> MonitorIndependentSettingsPanel(
                         }
                     }
                     row.unavailableReason?.let { reason ->
-                        Text(reason, style = LiveType.ui(11f), color = LiveDesign.muted,
+                        Text(localizedCopy(reason), style = LiveType.ui(11f), color = LiveDesign.muted,
                             modifier = Modifier.testTag("$identifier.reason"))
                     }
                 }

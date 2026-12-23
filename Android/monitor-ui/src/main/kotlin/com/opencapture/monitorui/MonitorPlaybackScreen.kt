@@ -795,7 +795,7 @@ private fun PlaybackFrameScrubOverlay(
                 fontFamily = MonitorTypography.fontFamily,
             )
             Text(
-                "/ ${playbackTimeLabel(durationSeconds)}",
+                localizedCopy("/ ${playbackTimeLabel(durationSeconds)}"),
                 color = MonitorPalette.muted,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
@@ -901,7 +901,7 @@ private fun PlaybackConformButton(
                     .padding(horizontal = 14.dp, vertical = 11.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(MonitorPlaybackCopy.CONFORM_TITLE, style = MonitorTypography.text(9f, FontWeight.SemiBold))
+                            Text(localizedCopy(MonitorPlaybackCopy.CONFORM_TITLE), style = MonitorTypography.text(9f, FontWeight.SemiBold))
                             Text(MonitorPlaybackCopy.conformSubtitle(captureRate), color = MonitorPalette.muted, style = MonitorTypography.text(8.5f))
                         }
                         PlaybackCircleButton(MonitorIcon.X, MonitorPlaybackCopy.CLOSE_CONFORM_PREVIEW, { onMenuOpenChange(false) }, size = 34.dp)
@@ -916,8 +916,8 @@ private fun PlaybackConformButton(
                         val index = labels.indexOf(label)
                         if (index >= 0) onSelect(choices[index])
                     }
-                    availability.unavailableReason?.let { Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(10f)) }
-                    if (selected != null) Text(MonitorConformPreview.audioLabel, color = MonitorPalette.muted, style = MonitorTypography.text(10f))
+                    availability.unavailableReason?.let { Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(10f)) }
+                    if (selected != null) Text(localizedCopy(MonitorConformPreview.audioLabel), color = MonitorPalette.muted, style = MonitorTypography.text(10f))
                 }
             }
         }
@@ -983,8 +983,8 @@ fun MonitorConfirmPopup(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(title, color = MonitorPalette.text, style = MonitorTypography.text(15f, FontWeight.SemiBold))
-            message?.let { Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(13f)) }
+            Text(localizedCopy(title), color = MonitorPalette.text, style = MonitorTypography.text(15f, FontWeight.SemiBold))
+            message?.let { Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(13f)) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(
                     Modifier
@@ -996,7 +996,7 @@ fun MonitorConfirmPopup(
                         .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(cancelTitle, color = MonitorPalette.muted, style = MonitorTypography.text(14f, FontWeight.SemiBold))
+                    Text(localizedCopy(cancelTitle), color = MonitorPalette.muted, style = MonitorTypography.text(14f, FontWeight.SemiBold))
                 }
                 Box(
                     Modifier
@@ -1017,7 +1017,7 @@ fun MonitorConfirmPopup(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        confirmTitle,
+                        localizedCopy(confirmTitle),
                         color = if (destructive) MonitorPalette.recording else MonitorPalette.text,
                         style = MonitorTypography.text(14f, FontWeight.SemiBold),
                     )

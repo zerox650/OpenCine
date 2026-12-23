@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import android.content.Context
 import android.content.res.Configuration
@@ -554,7 +555,7 @@ private fun FalseColorKey(scale: MonitorFalseColorSelection, transfer: MonitorTr
             BoxWithConstraints(Modifier.fillMaxWidth().height(12.dp)) {
                 val rulerWidth = maxWidth
                 FalseColorReference.sceneStopMarkers(transfer, ceiling = ceiling).forEach { marker ->
-                    Text(marker.label, style = LiveType.mono(7f), color = LiveDesign.muted,
+                    Text(localizedCopy(marker.label), style = LiveType.mono(7f), color = LiveDesign.muted,
                         modifier = Modifier.offset(x = (rulerWidth * marker.fraction.toFloat() - 8.dp)
                             .coerceIn(0.dp, (rulerWidth - 16.dp).coerceAtLeast(0.dp))))
                 }
@@ -562,7 +563,7 @@ private fun FalseColorKey(scale: MonitorFalseColorSelection, transfer: MonitorTr
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 FalseColorReference.axisLabels(scale).forEach { label ->
-                    Text(label, style = LiveType.ui(7f), color = LiveDesign.muted)
+                    Text(localizedCopy(label), style = LiveType.ui(7f), color = LiveDesign.muted)
                 }
             }
         }

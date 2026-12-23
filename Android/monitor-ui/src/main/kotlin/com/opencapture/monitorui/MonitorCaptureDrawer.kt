@@ -53,7 +53,7 @@ fun MonitorDrawerTabs(tabs: List<String>, selected: Int, onSelect: (Int) -> Unit
             val tag = testTags?.getOrNull(index)
             MonitorTab(active, { onSelect(index) }, if (tag != null) tabModifier.testTag(tag) else tabModifier, enabled = enabled, vertical = vertical,
                 separator = index > 0, accessibilityLabel = accessibilityLabels?.getOrNull(index) ?: label) {
-                Text(label,
+                Text(localizedCopy(label),
                     style = MonitorTypography.text(11f, if (active) FontWeight.SemiBold else FontWeight.Medium),
                     color = if (active) MonitorPalette.accent else MonitorPalette.muted,
                     maxLines = 1)

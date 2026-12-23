@@ -1,4 +1,5 @@
 package com.opencapture.opencine.appkit
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -107,7 +108,7 @@ public fun MultiviewTimecodeJamPanel(jam: MultiviewTimecodeJam, onClose: () -> U
                         value = jam.manualEntry,
                         onValueChange = { jam.manualEntry = it },
                         singleLine = true,
-                        placeholder = { Text("HH:MM:SS:FF", color = MonitorPalette.muted) },
+                        placeholder = { Text(localizedCopy("HH:MM:SS:FF"), color = MonitorPalette.muted) },
                         textStyle = MonitorTypography.text(16f).copy(color = MonitorPalette.text),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { jam.applyManualEntry() }),
@@ -124,7 +125,7 @@ public fun MultiviewTimecodeJamPanel(jam: MultiviewTimecodeJam, onClose: () -> U
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(camera.name, color = MonitorPalette.text, style = MonitorTypography.text(15f), modifier = Modifier.weight(1f))
+                        Text(localizedCopy(camera.name), color = MonitorPalette.text, style = MonitorTypography.text(15f), modifier = Modifier.weight(1f))
                         Text(jam.status(camera), color = MonitorPalette.secondary, style = MonitorTypography.text(13f))
                     }
                 }
@@ -140,10 +141,10 @@ public fun MultiviewTimecodeJamPanel(jam: MultiviewTimecodeJam, onClose: () -> U
                         .testTag("multiview.timecode.jam"),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(jam.jamTitle, color = MonitorPalette.text, style = MonitorTypography.text(16f, FontWeight.SemiBold))
+                    Text(localizedCopy(jam.jamTitle), color = MonitorPalette.text, style = MonitorTypography.text(16f, FontWeight.SemiBold))
                 }
                 jam.report?.let { report ->
-                    Text(report.summary, color = MonitorPalette.secondary, style = MonitorTypography.text(14f),
+                    Text(localizedCopy(report.summary), color = MonitorPalette.secondary, style = MonitorTypography.text(14f),
                         modifier = Modifier.testTag("multiview.timecode.summary"))
                 }
             }
@@ -153,13 +154,13 @@ public fun MultiviewTimecodeJamPanel(jam: MultiviewTimecodeJam, onClose: () -> U
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, color = MonitorPalette.muted, style = MonitorTypography.text(13f, FontWeight.SemiBold),
+    Text(localizedCopy(text), color = MonitorPalette.muted, style = MonitorTypography.text(13f, FontWeight.SemiBold),
         modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable
 private fun Note(text: String) {
-    Text(text, color = MonitorPalette.muted, style = MonitorTypography.text(12f))
+    Text(localizedCopy(text), color = MonitorPalette.muted, style = MonitorTypography.text(12f))
 }
 
 @Composable
@@ -185,6 +186,6 @@ private fun Chip(
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(title, color = MonitorPalette.text, style = MonitorTypography.text(16f))
+        Text(localizedCopy(title), color = MonitorPalette.text, style = MonitorTypography.text(16f))
     }
 }

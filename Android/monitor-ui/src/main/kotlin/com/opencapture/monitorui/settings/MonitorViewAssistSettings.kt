@@ -1,4 +1,5 @@
 package com.opencapture.monitorui.settings
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +183,7 @@ sealed class MonitorAssistSettingsSection private constructor(
     /** An unavailable source explains absence without admitting writes or offering an inert reset. */
     class Unavailable(tool: MonitorAssistTool, private val message: String) : MonitorAssistSettingsSection(tool, null) {
         init { require(tool in assistSettingsToolOrder) }
-        @Composable override fun Menu(): Unit = Text(message, style = MonitorTypography.text(12f),
+        @Composable override fun Menu(): Unit = Text(localizedCopy(message), style = MonitorTypography.text(12f),
             color = MonitorPalette.muted, modifier = Modifier.padding(vertical = 8.dp))
     }
 }

@@ -1,4 +1,5 @@
 package com.opencapture.opencine.cameracontrols
+import com.opencapture.monitorui.localizedCopy
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -176,7 +177,7 @@ public fun MonitorFocusPullSetup(state: MonitorFocusPullPanelState, actions: Mon
                         actions.setHold(mark.id, it)
                     }
                     Text(
-                        "✕",
+                        localizedCopy("✕"),
                         style = LiveType.ui(12f, FontWeight.SemiBold),
                         color = LiveDesign.muted,
                         modifier =
@@ -194,7 +195,7 @@ public fun MonitorFocusPullSetup(state: MonitorFocusPullPanelState, actions: Mon
         HoldRow(stringResource(R.string.controls_new_hold), state.holds, state.newHold, state.editable, "focusPull.newHold", Modifier.fillMaxWidth()) {
             actions.setNewHold(it)
         }
-        state.unavailable?.let { Text(it, style = LiveType.ui(10f), color = LiveDesign.faint) }
+        state.unavailable?.let { Text(localizedCopy(it), style = LiveType.ui(10f), color = LiveDesign.faint) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FocusPullButton(
                 stringResource(R.string.controls_clear), "focusPull.clear", Modifier.weight(1f),
@@ -223,7 +224,7 @@ public fun MonitorFocusPullMarkBadge(number: Int, active: Boolean, missed: Boole
             .semantics { contentDescription = if (missed) "Mark $number, missed focus" else "Mark $number" },
         contentAlignment = Alignment.Center,
     ) {
-        Text("$number", style = LiveType.ui(11f, FontWeight.SemiBold), color = if (active) LiveDesign.background else LiveDesign.text)
+        Text(localizedCopy("$number"), style = LiveType.ui(11f, FontWeight.SemiBold), color = if (active) LiveDesign.background else LiveDesign.text)
     }
 }
 
@@ -301,7 +302,7 @@ private fun HoldRow(
 ) {
     Row(modifier.alpha(if (enabled) 1f else .45f), verticalAlignment = Alignment.CenterVertically) {
         title?.let {
-            Text(it, style = LiveType.ui(9.5f, FontWeight.SemiBold).copy(letterSpacing = .4.sp), color = LiveDesign.muted, modifier = Modifier.width(64.dp))
+            Text(localizedCopy(it), style = LiveType.ui(9.5f, FontWeight.SemiBold).copy(letterSpacing = .4.sp), color = LiveDesign.muted, modifier = Modifier.width(64.dp))
         }
         holds.forEach { hold ->
             val on = hold == selected

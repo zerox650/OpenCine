@@ -113,7 +113,7 @@ fun MonitorClipCard(clip: MonitorClipValue, list: Boolean, selecting: Boolean, s
         thumbnail()
         if (clip.progress != null || clip.transferCaption != null) caption?.let { text ->
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .45f)), contentAlignment = Alignment.Center) {
-                Text(text, Modifier.padding(horizontal = 4.dp).semantics { testTag = "monitor.media.cell.transfer" },
+                Text(localizedCopy(text), Modifier.padding(horizontal = 4.dp).semantics { testTag = "monitor.media.cell.transfer" },
                     style = MonitorTypography.readout(11f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -123,16 +123,16 @@ fun MonitorClipCard(clip: MonitorClipValue, list: Boolean, selecting: Boolean, s
         if (selecting) MonitorClipSelection(selected, if (clicks) onSelect else null)
         Box(Modifier.width(64.dp).height(40.dp).clip(RoundedCornerShape(6.dp)).background(MonitorPalette.backgroundDeep), content = image)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(clip.title, style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(localizedCopy(clip.title), style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
             val transfer = clip.transferDetail
-            if (transfer != null) Text(transfer, Modifier.semantics { testTag = "monitor.media.cell.transfer.detail" },
+            if (transfer != null) Text(localizedCopy(transfer), Modifier.semantics { testTag = "monitor.media.cell.transfer.detail" },
                 color = MonitorPalette.accent, style = MonitorTypography.readout(9f, FontWeight.SemiBold),
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            else Text(clip.detail, color = MonitorPalette.muted, style = MonitorTypography.text(9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            else Text(localizedCopy(clip.detail), color = MonitorPalette.muted, style = MonitorTypography.text(9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(clip.duration.orEmpty(), style = MonitorTypography.readout(9.5f))
-            clip.source?.let { Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(7.5f, FontWeight.SemiBold)) }
+            clip.source?.let { Text(localizedCopy(it), color = MonitorPalette.muted, style = MonitorTypography.text(7.5f, FontWeight.SemiBold)) }
         }
         if (favoriteAction != null) {
             MonitorClipFavorite(clip.favorite, favoriteAction, clip.favoriteLabel ?: if (clip.favorite) stringResource(R.string.monitor_remove_from_favorites) else stringResource(R.string.monitor_add_to_favorites))
@@ -172,8 +172,8 @@ fun MonitorClipCard(clip: MonitorClipValue, list: Boolean, selecting: Boolean, s
             }
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(clip.title, style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(clip.detail, color = MonitorPalette.faint, style = MonitorTypography.text(9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(localizedCopy(clip.title), style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(localizedCopy(clip.detail), color = MonitorPalette.faint, style = MonitorTypography.text(9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -201,14 +201,14 @@ fun MonitorClipSelection(selected: Boolean, onClick: (() -> Unit)? = null) {
 
 @Composable
 private fun ClipBadge(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.background(Color.Black.copy(alpha = .55f), RoundedCornerShape(5.dp)).padding(5.dp, 3.dp),
+    Text(localizedCopy(text), modifier.background(Color.Black.copy(alpha = .55f), RoundedCornerShape(5.dp)).padding(5.dp, 3.dp),
         color = MonitorPalette.text, style = MonitorTypography.text(7.5f, FontWeight.SemiBold), maxLines = 1)
 }
 
 /** iOS `stateTag` (8pt bold, 0.4 tracking) and `durationTag` (9.5pt semibold digits). */
 @Composable
 private fun IosClipTag(text: String, tint: Color, state: Boolean, modifier: Modifier = Modifier) {
-    Text(text, modifier.background(Color.Black.copy(alpha = .66f), RoundedCornerShape(4.dp)).padding(5.dp, 3.dp),
+    Text(localizedCopy(text), modifier.background(Color.Black.copy(alpha = .66f), RoundedCornerShape(4.dp)).padding(5.dp, 3.dp),
         color = tint,
         style = if (state) MonitorTypography.text(8f, FontWeight.Bold).copy(letterSpacing = 0.4.sp)
             else MonitorTypography.readout(9.5f, FontWeight.SemiBold),
@@ -280,8 +280,8 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
     filterCount: Int = 0) {
     val identity: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, style = MonitorTypography.text(9f), color = MonitorPalette.faint, maxLines = 1)
+            Text(localizedCopy(title), style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(localizedCopy(subtitle), style = MonitorTypography.text(9f), color = MonitorPalette.faint, maxLines = 1)
         }
     }
     val controls: @Composable () -> Unit = {
@@ -292,7 +292,7 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
                 .combinedClickable(role = Role.Button, onClick = onSort).padding(horizontal = 9.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 MonitorIcon(MonitorIcon.ARROW_UP_DOWN, stringResource(R.string.monitor_sort_clips), Modifier.size(12.dp), MonitorPalette.muted)
-                Text(sort, style = MonitorTypography.text(10.5f, FontWeight.Medium), color = MonitorPalette.muted)
+                Text(localizedCopy(sort), style = MonitorTypography.text(10.5f, FontWeight.Medium), color = MonitorPalette.muted)
             }
             Row(
                 Modifier.height(34.dp).clip(RoundedCornerShape(8.dp))
@@ -320,7 +320,7 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
                 )
                 if (filterCount > 0) {
                     Text(
-                        "$filterCount",
+                        localizedCopy("$filterCount"),
                         style = MonitorTypography.text(10.5f, FontWeight.Medium),
                         color = MonitorPalette.text,
                     )

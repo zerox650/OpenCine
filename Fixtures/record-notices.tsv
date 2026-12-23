@@ -8,7 +8,7 @@ block	cardUnformatted	Not recording: Format the card in the camera.	true
 block	cardWriteProtected	Not recording: The card is write-protected.	true
 block	cardFull	Not recording: The card is full.	true
 block	codecNeedsFasterCard	Not recording: This codec needs a CFexpress or exFAT card.	true
-block	photoMode	Not recording: Switch the camera to video.	true
+block	photoMode	Not recording: Switch the camera to video.	false
 block	liveViewZoomed	Not recording: Exit zoom on the camera.	true
 block	remoteNotAllowed	Not recording: The camera does not allow remote recording now.	true
 block	waitingForRecorder	Not recording: Waiting for the external recorder, and no card.	true

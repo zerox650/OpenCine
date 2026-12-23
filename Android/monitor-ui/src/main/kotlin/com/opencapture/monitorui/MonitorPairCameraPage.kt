@@ -261,7 +261,7 @@ private fun PairingRail(
                 maxLines = 1,
             )
             Text(
-                presentation.target,
+                localizedCopy(presentation.target),
                 color = MonitorPalette.secondary,
                 style = MonitorTypography.text(10f, FontWeight.SemiBold),
                 maxLines = 1,
@@ -378,7 +378,7 @@ private fun PairingStepRow(
         if (!portrait) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
-                    step.title,
+                    localizedCopy(step.title),
                     color = when {
                         active -> MonitorPalette.text
                         complete -> MonitorPalette.secondary
@@ -389,7 +389,7 @@ private fun PairingStepRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    step.subtitle,
+                    localizedCopy(step.subtitle),
                     color = MonitorPalette.faint,
                     style = MonitorTypography.text(8.5f).copy(letterSpacing = 0.6.sp),
                     maxLines = 1,
@@ -428,13 +428,13 @@ private fun PairingPane(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(
-                presentation.title,
+                localizedCopy(presentation.title),
                 color = MonitorPalette.text,
                 style = MonitorTypography.text(if (tablet) 25f else 19f, FontWeight.SemiBold)
                     .copy(letterSpacing = (-0.2).sp),
             )
             Text(
-                presentation.body,
+                localizedCopy(presentation.body),
                 color = MonitorPalette.muted,
                 style = MonitorTypography.text(12.5f).copy(lineHeight = 16.5.sp),
             )
@@ -446,7 +446,7 @@ private fun PairingPane(
         ) {
             presentation.error?.let { message ->
                 Text(
-                    message,
+                    localizedCopy(message),
                     color = MonitorPalette.secondary,
                     style = MonitorTypography.text(12f),
                     modifier = Modifier.fillMaxWidth()
@@ -460,7 +460,7 @@ private fun PairingPane(
             }
             presentation.emptyTitle?.let { title ->
                 Text(
-                    title,
+                    localizedCopy(title),
                     color = MonitorPalette.text,
                     style = MonitorTypography.text(13f, FontWeight.SemiBold),
                     modifier = Modifier.fillMaxWidth()
@@ -529,14 +529,14 @@ private fun PairingDeviceRow(device: MonitorPairingDevice, onSelect: (String) ->
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                device.name,
+                localizedCopy(device.name),
                 color = MonitorPalette.text,
                 style = MonitorTypography.text(13.5f, FontWeight.SemiBold),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                device.subtitle,
+                localizedCopy(device.subtitle),
                 color = MonitorPalette.muted,
                 style = MonitorTypography.text(9.5f),
                 maxLines = 1,
@@ -580,9 +580,9 @@ private fun PairingInstructionCard(instruction: MonitorPairingInstruction) {
         }
         instruction.lines.forEach { line ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("•", color = MonitorPalette.faint, style = MonitorTypography.text(12.5f))
+                Text(localizedCopy("•"), color = MonitorPalette.faint, style = MonitorTypography.text(12.5f))
                 Text(
-                    line,
+                    localizedCopy(line),
                     color = MonitorPalette.secondary,
                     style = MonitorTypography.text(12.5f).copy(lineHeight = 15.5.sp),
                     modifier = Modifier.weight(1f),
@@ -631,14 +631,14 @@ public fun MonitorPairingCheckRow(check: MonitorPairingCheck) {
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                check.title,
+                localizedCopy(check.title),
                 color = MonitorPalette.text,
                 style = MonitorTypography.text(13f, FontWeight.SemiBold),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                check.subtitle,
+                localizedCopy(check.subtitle),
                 color = MonitorPalette.muted,
                 style = MonitorTypography.text(9.5f),
                 maxLines = 1,
@@ -646,7 +646,7 @@ public fun MonitorPairingCheckRow(check: MonitorPairingCheck) {
             )
         }
         Text(
-            check.stateLabel,
+            localizedCopy(check.stateLabel),
             color = when (check.state) {
                 MonitorPairingCheckState.COMPLETE -> PairingCheckOk
                 MonitorPairingCheckState.ACTIVE -> MonitorPalette.accent
@@ -673,7 +673,7 @@ private fun PairingSummaryCard(detail: MonitorPairingSummary, modifier: Modifier
             maxLines = 1,
         )
         Text(
-            detail.value,
+            localizedCopy(detail.value),
             color = MonitorPalette.secondary,
             style = MonitorTypography.text(11f, FontWeight.SemiBold),
             maxLines = 2,
@@ -697,7 +697,7 @@ private fun PairingProgressLabel(title: String, modifier: Modifier = Modifier) {
             ),
         )
         Text(
-            title,
+            localizedCopy(title),
             color = MonitorPalette.accent,
             style = MonitorTypography.text(10f, FontWeight.SemiBold),
         )
@@ -734,7 +734,7 @@ private fun PairingFooter(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp)) {
         if (portrait) {
             Text(
-                presentation.hint,
+                localizedCopy(presentation.hint),
                 color = MonitorPalette.faint,
                 style = MonitorTypography.text(9.5f),
                 textAlign = TextAlign.Center,
@@ -753,7 +753,7 @@ private fun PairingFooter(
         ) {
             if (!portrait) {
                 Text(
-                    presentation.hint,
+                    localizedCopy(presentation.hint),
                     color = MonitorPalette.faint,
                     style = MonitorTypography.text(9.5f),
                     maxLines = 2,
@@ -787,7 +787,7 @@ private fun PairingActionButton(label: String, primary: Boolean, enabled: Boolea
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            label,
+            localizedCopy(label),
             color = if (primary) PairingPrimaryInk else MonitorPalette.secondary,
             style = MonitorTypography.text(13f, FontWeight.SemiBold),
             maxLines = 1,
