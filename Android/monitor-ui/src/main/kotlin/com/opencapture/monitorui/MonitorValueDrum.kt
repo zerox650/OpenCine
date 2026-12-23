@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -72,6 +73,12 @@ fun MonitorValueDrum(options: List<String>, selection: String, modifier: Modifie
     val metrics = remember(options) { MonitorDrumSelection.metrics(options) }
     val cell = with(density) { metrics.cellWidth.dp.toPx() }
     val textMeasurer = rememberTextMeasurer()
+    // The Canvas draw lambda runs on every animation frame. Measuring the same
+    // label again per frame is expensive on device, especially for CJK glyphs;
+    // cache the layout by label and emphasis weight, invalidated by font scale.
+    val labelLayouts = remember(density.density, density.fontScale) {
+        mutableMapOf<Pair<String, Boolean>, TextLayoutResult>()
+    }
     val star = painterResource(R.drawable.opc_lucide_star_fill)
     // A sheet seats its current value just after the drum appears. That first
     // seat must land in place, not slide in from the first option.
@@ -162,7 +169,14 @@ fun MonitorValueDrum(options: List<String>, selection: String, modifier: Modifie
             val edgeAlpha = (minOf(x, size.width - x) / (size.width * .14f)).coerceIn(0f, 1f)
             val tint = Color.White.copy(alpha = (.45f + .55f * emphasis) * edgeAlpha)
             val text = displayOptions[index]
-            val layout = textMeasurer.measure(text, MonitorTypography.readout(15f, if (index == base) FontWeight.SemiBold else FontWeight.Normal), maxLines = 1)
+            val emphasized = index == base
+            val layout = labelLayouts.getOrPut(text to emphasized) {
+                textMeasurer.measure(
+                    text,
+                    MonitorTypography.readout(15f, if (emphasized) FontWeight.SemiBold else FontWeight.Normal),
+                    maxLines = 1,
+                )
+            }
             val baseline = 44.dp.toPx()
             // iOS: a filled 8pt star 3pt after the value, centered with it and in the value's tint.
             val marked = options[index] in markedValues
